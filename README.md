@@ -1,21 +1,23 @@
-# Zonotopes with Up to Five Extra Generators Never Exceed the Cube's Isotropic Constant, with Equality Only for Parallelepipeds
+# Zonotopes with Up to Six Extra Generators Never Exceed the Cube's Isotropic Constant, with Equality Only for Parallelepipeds
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v1` (2026-12-27)  
+**Version:** `v2` (2026-12-27)  
 **Permanent record:** https://mathpreprints.org/BZXTL.TFDXT  
-**Preprint (Zenodo, v1):** https://doi.org/10.5281/zenodo.25688163  
+**Preprint (Zenodo, v2):** https://doi.org/10.5281/zenodo.25690490  
 **All versions (Zenodo):** https://doi.org/10.5281/zenodo.25688162
 
 ## Abstract
 
-For every n ≥ 1, among n-dimensional linear images of the cube [-1, 1]^(n+5), the isotropic constant is maximized precisely by origin-centered parallelepipeds. More generally, we prove a stationary-segment reduction for any origin-symmetric convex body of dimension n ≥ 3 with a segment summand: if the isotropic constant is stationary in the segment length and deleting the segment leaves at most 5/(n+5) of the volume, then the normalized covariance determinant increases strictly on quotienting by the segment direction, unless the body is a prism along that direction. The proof combines a variance inequality for quadratic forms with comparisons of chord lengths against two families of capped random variables and ray-wise chord matching. The proof is computer-assisted: finitely many rational inequalities for dimensions three through twenty-one are verified in exact arithmetic, and every check is specified in full in Sections 6 and 7 so that it can be reproduced from the paper.
+For every n ≥ 1, among all full-dimensional linear images of the cube [-1, 1]^(n+6) in R^n, the isotropic constant is maximized precisely by origin-centered parallelepipeds. More generally, for every dimension n ≥ 3 we prove a stationary-segment reduction for any origin-symmetric convex body with a segment summand: if the isotropic constant is stationary in the segment length and deleting that segment leaves at most 6/(n+6) of the volume, then the normalized covariance determinant increases strictly upon quotienting by the segment direction, unless the body is a prism along that direction. As a self-contained analytic input in dimension three, we also prove the sharp variance bound for every real symmetric 2×2 quadratic form on a uniform isotropic origin-symmetric planar convex body, Var(Z^T N Z) ≤ 2 tr(N^2) - (3/5)(tr N)^2, with equality for nonzero N precisely for squares whose diagonals lie along an eigenbasis of N, via the sharp directional fourth-moment inequality E[(u^T Z)^2 |Z|^2] ≤ 14/5. The proof combines this planar variance theorem and its retained support deficit with a high-dimensional quadratic variance estimate, a sharp lower-tail comparison for concave functions, nonlinear ray-wise chord pairing, Hermite interpolation for inverse eigenvalues, and two auxiliary lifted convex bodies controlling the largest eigenvalue of an inverse covariance discrepancy in dimension four. The proof is computer-assisted: four exact integer-coefficient polynomial expansions certify the planar fourth-moment inequality in Appendix A, and finitely many exact rational subdivision checks cover dimensions three through fifty-nine in Sections 6–9; every check is specified in full so that it can be reproduced from the paper.
 
 ## Contents
 
-- `paper/stationary_segments_zonotopes_v1.pdf`: the paper (v1, 11 pages).
-- `paper/stationary_segments_zonotopes_v1.tex`: its LaTeX source.
+- `paper/stationary_segments_zonotopes_v2.pdf`: the paper (v2, 24 pages).
+- `paper/stationary_segments_zonotopes_v2.tex`: its LaTeX source.
 - `lean/`: placeholder folder (will hold the Lean proof of this paper when available).
 - `SHA256SUMS`: checksums of the files.
+
+Earlier versions remain available at their tags.
 
 ## License
 
@@ -26,7 +28,7 @@ For every n ≥ 1, among n-dimensional linear images of the cube [-1, 1]^(n+5), 
 
 Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
 
-- **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-27 13:55:21 UTC` (verified) | Bitcoin (OpenTimestamps): Pending Bitcoin confirmation (submitted `2026-12-27 13:55 UTC`)
+- **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_stationary_segments_zonotopes_slicing/blob/main/timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](https://github.com/david44hello/paper_stationary_segments_zonotopes_slicing/blob/main/timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-27 13:55:21 UTC` (verified) | Bitcoin (OpenTimestamps): Pending Bitcoin confirmation (submitted `2026-12-27 13:55 UTC`)
 
 Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.
 

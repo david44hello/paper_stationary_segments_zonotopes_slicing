@@ -1,0 +1,1939 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={Zonotopes with Up to Six Extra Generators Never Exceed the Cube's Isotropic Constant, with Equality Only for Parallelepipeds},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\I}{\mathcal I}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\tr}{tr}
+
+\title[Zonotopes with Up to Six Extra Generators]{Zonotopes with Up to Six Extra Generators Never Exceed the Cube's Isotropic Constant, with Equality Only for Parallelepipeds}
+\author{Dave Goel}
+\subjclass[2020]{Primary 52A23, 52A40; Secondary 52B11, 60D05}
+\keywords{isotropic constant, slicing conjecture, zonotopes, cube projections, stationary segments, quadratic forms, convex bodies}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25688163}{December 27, 2026, 13:55 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/BZXTL.TFDXT}{mathpreprints.org/BZXTL.TFDXT}
+\end{center}
+\vspace{0.3\baselineskip}
+
+\begin{abstract}
+For every $n\ge1$, among all full-dimensional linear images of the cube $[-1,1]^{n+6}$ in $\R^n$,
+the isotropic constant is maximized precisely by origin-centered parallelepipeds.
+More generally, for every dimension $n\ge3$ we prove a stationary-segment reduction for any
+origin-symmetric convex body with a segment summand: if the isotropic constant is stationary
+in the segment length and deleting that segment leaves at most $6/(n+6)$ of the volume,
+then the normalized covariance determinant increases strictly upon quotienting by the segment
+direction, unless the body is a prism along that direction.
+As a self-contained analytic input in dimension three, we also prove the sharp variance bound
+for every real symmetric $2\times2$ quadratic form on a uniform isotropic origin-symmetric
+planar convex body, $\Var(Z^\top N Z)\le 2\tr(N^2)-\frac{3}{5}(\tr N)^2$, with equality
+for nonzero $N$ precisely for squares whose diagonals lie along an eigenbasis of $N$,
+via the sharp directional fourth-moment inequality $\E[(u^\top Z)^2|Z|^2]\le 14/5$.
+The proof combines this planar variance theorem and its retained support deficit with a
+high-dimensional quadratic variance estimate, a sharp lower-tail comparison for concave
+functions, nonlinear ray-wise chord pairing, Hermite interpolation for inverse eigenvalues,
+and two auxiliary lifted convex bodies controlling the largest eigenvalue of an inverse
+covariance discrepancy in dimension four.
+The proof is computer-assisted: four exact integer-coefficient polynomial expansions certify
+the planar fourth-moment inequality in Appendix~A, and finitely many exact rational
+subdivision checks cover dimensions three through fifty-nine in Sections~6--9; every check
+is specified in full so that it can be reproduced from the paper.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/BZXTL.TFDXT}{mathpreprints.org/BZXTL.TFDXT} and \href{https://github.com/david44hello/paper_stationary_segments_zonotopes_slicing/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-27, 13:55 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25688163}{doi:10.5281/zenodo.25688163} (latest \href{https://doi.org/10.5281/zenodo.25688162}{25688162}) \textperiodcentered{} \href{https://github.com/david44hello/paper_stationary_segments_zonotopes_slicing/tree/v1}{GitHub v1}
+\item \textbf{2026-12-27, 15:35 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25690490}{doi:10.5281/zenodo.25690490} \textperiodcentered{} \href{https://github.com/david44hello/paper_stationary_segments_zonotopes_slicing/tree/v2}{GitHub v2}
+\end{itemize}}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_stationary_segments_zonotopes_slicing/tree/main/lean}}
+\setcounter{footnote}{2}
+
+\section{Introduction}
+\begin{itemize}
+\item We prove the sharp symmetric slicing inequality, with equality cases,
+for every zonotope with at most six more generators than its dimension.
+\item A stationary segment whose deletion leaves at most $6/(n+6)$ of the volume
+gives a strict quotient reduction in every origin-symmetric convex body of
+dimension $n\ge3$ that is not a prism. The complementary summand can be any
+origin-symmetric compact convex set.
+\item We determine the exact maximum variance of every quadratic form
+(including indefinite forms) on uniform isotropic origin-symmetric planar
+convex bodies, together with its sharp directional fourth-moment inequality
+and square rigidity.
+\end{itemize}
+
+For a convex body $K$ of dimension $n\ge1$, let $U_K$ be its uniform
+probability law, $|K|$ its volume and define its isotropic constant and
+normalized covariance determinant by
+\[
+ L_K=\frac{(\det\Cov U_K)^{1/(2n)}}{|K|^{1/n}},\qquad
+ \I(K)=(\sqrt{12}L_K)^{2n}.
+\]
+In $L_K$ and $\I(K)$ take volume and covariance within the affine hull.
+The conjecture $\I(K)\le1$ for all $K=-K$ is stated in \cite[Conjecture~1]{FMS}.
+The functional $\I$ is invariant under invertible affine maps, multiplies on products
+and equals one on parallelepipeds.
+
+\begin{theorem}\label{th:zono}
+Let $n\ge1$. If $K=\sum_{i=1}^m[-a_i,a_i]$ with vectors $a_1,\dots,a_m\in\R^n$
+spanning $\R^n$ and $m\le n+6$, then $L_K\le 1/\sqrt{12}$.
+Equality holds precisely for parallelepipeds.
+\end{theorem}
+
+Repeated and zero generators are allowed. Thus Theorem~\ref{th:zono} also
+describes all full-dimensional linear images of $[-1,1]^{n+6}$ in $\R^n$.
+Kipp \cite[Proposition~6.1]{Kipp} proved the statement with at most
+$n+1$ generators by parallel chord movements. In a companion paper
+\cite{Zonotopes2}, a two-generator parallel chord movement gives a finite
+reduction for at most $n+2$ generators, establishing a classification of local maximizers in
+the generator variables together with determinant couplings, transport
+bounds, and random-image, polar, and centroid-body comparisons.
+Here we give an independent stationary-segment argument building on the
+quadratic variance inequality of \cite[Theorem~1.1]{Variance} and on the
+sharp planar quadratic variance theorem proved in Appendix~\ref{app:planar}.
+It extends the global isotropic-constant inequality with rigidity through
+$n+6$ generators (strengthening the $n+5$ threshold of the first version of
+this paper) and establishes the general quotient comparison below for arbitrary
+origin-symmetric convex bodies with a segment summand.
+Unlike \cite{Zonotopes2}, this argument does not give a finite reduction
+by parallel chord movements, a classification of local maximizers in the
+generator variables, or determinant transport maps; the general symmetric
+slicing conjecture and the even entropy conjecture remain open.
+
+\begin{theorem}\label{th:seg}
+Let $n\ge3$. Let $e$ be a unit vector in $\R^n$, $K_b=V+[-be,be]$ with $b>0$
+and $V=-V$ compact and convex. Assume $K=K_b$ has interior and
+\[
+ \frac{d}{db}\I(K_b)=0,\qquad |V|\le \frac{6}{n+6}|K|.
+\]
+Here $V$ and $e$ are fixed under differentiation, and $|V|$ denotes
+ambient $n$-volume, zero for a lower-dimensional summand.
+Write $B$ for orthogonal projection onto $e^\perp$.
+Then $\I(K)<\I(BK)$ unless $K$ is a prism along $e$,
+in which case $\I(K)=\I(BK)$. A prism here means the sum of
+a convex body in a hyperplane transverse to $e$ (possibly oblique)
+and an interval parallel to $e$.
+\end{theorem}
+
+In dimension three, our analysis of the planar quotient $BK$ relies on the
+following sharp planar variance theorem and its underlying directional
+fourth-moment bound, which we prove independently in Appendix~\ref{app:planar}.
+Let $K_0\subset\R^2$ be an origin-symmetric compact convex set with interior,
+let $Z$ be uniformly distributed on $K_0$ in the isotropic normalization
+$\E[ZZ^\top]=I_2$, and write $|Z|^2$ for the squared Euclidean norm of $Z$.
+
+\begin{theorem}\label{th:planar-var}
+For every real symmetric $2\times2$ matrix $N$,
+\[
+ \Var(Z^\top N Z)\le 2\tr(N^2)-\tfrac{3}{5}(\tr N)^2 .
+\]
+For $N\ne0$ equality holds precisely when $K_0$ is a square
+whose two diagonal directions lie along eigenvectors of $N$.
+In particular, $\Var(|Z|^2)\le 8/5$, with equality precisely for squares.
+\end{theorem}
+
+\begin{theorem}\label{th:planar-mixed}
+For every unit vector $u\in\R^2$,
+\[
+ \E[(u^\top Z)^2 |Z|^2]\le 14/5 .
+\]
+If equality holds for one unit vector $u$, then $K_0$ is a square, and
+conversely for a square there is equality for every unit vector $u$.
+\end{theorem}
+
+The induction for Theorem~\ref{th:zono} starts with a planar chord movement.
+In Theorem~\ref{th:seg} the two smallest dimensions require additional
+ingredients beyond the general cap and pairing estimates. In dimension three,
+Theorem~\ref{th:planar-var} and its retained support deficit sharpen the
+variance bound on the projected planar body by estimating the error of
+fitting a concave chord-width profile by a quadratic. In dimension four, we
+control the largest eigenvalue of an inverse covariance discrepancy by
+projecting two different lifts of the three-dimensional base. In both cases
+we compare not only the first two moments of chord lengths but also the mass
+of very short chords.
+The proof is computer-assisted: four exact integer-coefficient polynomial
+expansions verify Theorem~\ref{th:planar-mixed} in Appendix~\ref{app:planar},
+and finitely many exact rational subdivision checks cover dimensions three
+through fifty-nine in Sections~\ref{sec:primary}--\ref{sec:four}; every
+check is specified in full so that it can be reproduced from the paper.
+
+\begin{proof}[Proof of Theorem~\ref{th:zono} from Theorem~\ref{th:seg}]
+Dimension one is immediate. A maximum exists for fixed list length, allowing
+zero entries. By an invertible linear map normalize the generator
+matrix to have orthonormal rows. Such matrices form a compact set.
+Their cube images contain the unit ball and are uniformly bounded.
+Matrix convergence gives Hausdorff convergence, hence convergence of
+volumes and moments by dominated convergence off the limiting boundary.
+By invariance a maximizer is also maximal among unnormalized lists.
+
+In the plane a sum of $m$ segments has at most $2m$ edges, since
+every exposed edge is parallel to a generator. Conversely a symmetric
+polygon with $2k$ edges is the sum of $k$ centered segments up to
+translation. Take half of each successive edge vector from one half of
+its boundary as the half-generators. The Minkowski sum has exactly the
+given cyclic edge vectors. At a maximum with more than four vertices
+slide a vertex and its opposite with opposite velocities parallel to
+the line through the first vertex's neighbors, as in the planar
+chord movement argument of \cite[Theorem~2.9]{Meckes}. For small displacements of
+either sign the polygon stays convex with the same number of vertices.
+Its two triangular caps have a positive area strip between them.
+The parallel chords translate without changing length. In transverse
+and longitudinal coordinates a uniform point changes from $(X,Y)$ to
+$(X,Y+t\beta(X))$. The function $\beta$ vanishes in the middle strip
+and is affine and nonconstant on each cap. The covariance determinant is
+$\Var(X)\inf_c\E(Y+t\beta(X)-cX)^2$ by the Schur complement. It is a
+strictly convex quadratic in $t$, since $\beta(X)$ is not a multiple of
+$X$. The area stays fixed, contradicting maximality. Thus only
+parallelograms maximize.
+
+Proceed by induction for $n\ge3$. Discard zeros and denote the remaining count by $m$. Deleting the
+$i$-th generator leaves the volume fraction $d_i$. The sum of the
+$d_i$ is $m-n$, since the volume is $2^n$ times the sum of absolute
+$n$-minors and each term survives exactly $m-n$ deletions. This volume
+formula follows by adjoining segments and integrating along their
+lines, as each increment is the segment length times perpendicular
+projection volume. Thus some $d_i\le (m-n)/m\le 6/(n+6)$.
+Its length is stationary, and the quotient is generated by at most
+$(n-1)+6$ segments. The quotient therefore has $\I\le1$, while
+the maximum is at least one. Theorem~\ref{th:seg} forces a prism
+over a maximizing quotient. This proves the result by induction.
+\end{proof}
+
+\section{Chord lengths and the covariance comparison}
+
+We prove Theorem~\ref{th:seg} in the remainder of the paper.
+Stationarity supplies one scalar
+identity. Its use will be to control a trace from below. To pass from
+the trace to a determinant we will use variance estimates in both
+directions, on the original body and on the quotient.
+
+The hypotheses of Theorem~\ref{th:seg} persist under an invertible
+linear image. The new length parameter is a positive multiple of
+the old one, and projections along the corresponding lines are
+linearly isomorphic as quotients. Normalize $\Cov U_K=I$ and put
+the segment vertically. Write $h=n-1$ and use $U$ for expectation
+on the uniform base $BK$. Over its interior the chords have endpoints
+$m(X)\pm r(X)$, where $r\pm m$ are concave, $m$ is odd and $r$ is
+even. Boundary values do not affect integration. Set
+\[
+ \begin{gathered}
+ p=Ur,\quad R=r/p,\quad u=p^2/3,\quad s=U(Rm^2),\\
+ z=U(R-1)^2,\quad w=U(R-1)^3,\quad W=U(1/R)-1 .
+ \end{gathered}
+\]
+The vertical variance and the volume give
+\begin{equation}\label{eq:basic}
+ 1=s+u(1+3z+w),\qquad |K|=2p|BK|,\qquad
+ R\ge b/p=1-|V|/|K|\ge1-D,\quad D=\frac{6}{n+6}.
+\end{equation}
+If $z=0$, $r$ is constant and $m$ is affine on the base interior,
+giving a prism by closure. Assume $z>0$. Write $d=1-D$. The nonnegative concave
+function $f=1+(R-1)/D$ has mean one under $U$ and variance $v=z/D^2$.
+
+Set $M=Um^2$, $\rho=R(0)$ and let $C=U(XX^\top)$, $H=C-I_h$, $\ell=\tr H$ and $t=1-u(1+z)$.
+Changing $b$ adds a constant to every half-length and leaves the
+centers fixed. Differentiate the log determinant of the unnormalized
+second moment minus $(n+2)$ times log volume. At identity covariance
+stationarity gives $U(|X|^2+m^2+r^2)=n+2$, so
+\begin{equation}\label{eq:ell}
+ \ell=3t-U m^2,\qquad t-s=u(2z+w)\ge0,\qquad
+ \frac{\I(K)}{\I(BK)}=\frac1{u\det(I_h+H)} .
+\end{equation}
+Here $UR^3\ge UR^2$ by positive correlation. We seek
+$\log\det(I_h+H)+\log u>0$.
+
+\subsection*{A quadratic test in the whole body}
+Write $Y$ for a uniform point of $K$ with horizontal component $X$.
+The horizontal law has density $R$ relative to $U$. Put
+\[
+ q_n=\frac{(n+1)(n+2)}{(n+3)(n+4)},\quad K_n=5.49q_n,\quad
+ \mu_n=1-q_n,\qquad \eta_n=\frac{\mu_n}{K_n-n\mu_n}.
+\]
+Use the same definitions with $n$ replaced by any dimension at least two.
+Direct substitution gives $0<K_n-n\mu_n\le1.5$. In this dimension
+abbreviate $\mu=\mu_n$ and $\eta=\eta_n$. For any symmetric
+matrix $N$ we have
+\begin{equation}\label{eq:var}
+ \Var(Y^\top N Y)\le K_n\tr N^2-\mu(\tr N)^2.
+\end{equation}
+In fact multiply $Y$ by an independent gamma variable of shape $n+1$
+and rate one, divided by $\sqrt{(n+1)(n+2)}$. By integration of the
+dilates this gives a density proportional to the exponential of a
+negative multiple of the gauge of $K$. It is even and log-concave,
+with covariance identity. Apply \cite[Theorem~1.1]{Variance}, which
+bounds the quadratic variance on that law by $5.49\tr N^2$. The
+quadratic first moment stayed fixed and the second was multiplied
+by $1/q_n$, proving \eqref{eq:var}.
+
+For $\omega_0=1/R-1$ evaluated at $X$ put $\Delta=\E[\omega_0 YY^\top]$.
+Then $\E\omega_0=0$, $\E\omega_0^2=W$, the horizontal block of $\Delta$ is
+$H$ and its vertical entry is $U m^2-t=2t-\ell$. Cauchy--Schwarz
+against $Y^\top N Y$ with $N=\Delta+\eta(\tr\Delta)I$ gives
+\begin{equation}\label{eq:full}
+ \tr H^2+(2t-\ell)^2+4\eta t^2\le
+ \tr\Delta^2+\eta(\tr\Delta)^2\le K_n W,\qquad
+ 4t^2\le n(K_n-n\mu)W.
+\end{equation}
+The last test takes $N=I$. Also $W=U((R-1)^2/R)\le z/(1-D)$.
+
+\subsection*{Conditional variance and a test in the other direction}
+
+Restrict the test matrix $N$ to block diagonal form with vertical
+entry $a$. Since $\omega_0$ depends only on $X$, one can pair it with
+$\E(Y^\top NY\mid X)$. Thus by variance decomposition
+\[
+ (\tr N\Delta)^2\le W\left(K_n\tr N^2-\mu(\tr N)^2-\alpha a^2\right),
+ \qquad \alpha=\E(4r^4/45+4m^2r^2/3).
+\]
+Indeed the parenthesis defining $\alpha$ is the variance of the
+square of a uniform point of $[m-r,m+r]$ at fixed $X$. In particular,
+\begin{equation}\label{eq:trace}
+ 4t^2\le [n(K_n-n\mu)-\alpha]W,\qquad
+ \alpha=\tfrac45 u^2 UR^5+4u U(R^3 m^2).
+\end{equation}
+For $0\le F\le\alpha$ with $(1+\eta)F<K_n$ put
+$\lambda=F/(K_n-(1+\eta)F)$. Then
+\begin{equation}\label{eq:cond}
+ \tr H^2+(2t-\ell)^2+4\eta t^2+
+          \lambda(\ell-2(1+\eta)t)^2\le K_nW .
+\end{equation}
+Indeed the inverse of the quadratic form before subtraction, acting
+on block diagonal matrices with the trace inner product, is
+$N\mapsto(N+\eta(\tr N)I)/K_n$. Its value against the unit
+vertical projector is $(1+\eta)/K_n$. Subtract $Fa^2$ in the form
+and use the rank-one inverse formula, testing with the inverse
+applied to the block diagonal part of $\Delta$. This gives
+\eqref{eq:cond}. We may weaken $\mu$ first, adjusting $\eta$ accordingly.
+
+On the uniform base put $J=I_h-C^{-1}$ and $j=\tr J$.
+Since $U[(1-R) C^{-1/2}XX^\top C^{-1/2}]=J$,
+the same variance test in dimension $h$ gives
+\begin{equation}\label{eq:reverse}
+ \tr J^2+\eta_h j^2\le K_h z,\qquad
+ \log\det C\ge \ell-\tfrac16\tr H^2-\tfrac13(\ell-j).
+\end{equation}
+For the second inequality apply
+$a-\log(1+a)\le a^2/6+a^2/(3(1+a))$ for $a>-1$ to the eigenvalues
+of $H$, using $\tr(HJ)=\ell-j$. The right side minus the left
+vanishes at zero with derivative $a^3/(3(1+a)^2)$.
+
+\section{A comparison for chord lengths}\label{sec:cap}
+
+The survival $S(a)=U\{f\ge a\}$ has concave $h$-th root on its
+support by Brunn--Minkowski. In particular it is log-concave.
+Compare to $(1-a/(h+1))_+^h$ for $a\ge0$. Both start at one with
+integral one. The support of $S$ cannot extend farther, by comparison
+of the root with the chord from zero to the far endpoint. The
+difference of survivals has signs first plus then minus by concavity
+against the affine root. Integration against $2a$ gives
+\[
+ 0<v\le h/(h+2).
+\]
+Also $Uf^3\le6$ by integrating
+$S(a+b+c)\le S(a)S(b)S(c)$ over the positive octant, using
+log-concavity and $S(0)=1$.
+
+For $0<c\le1$ let $Z_h$ have survival $(1-a)_+^h$ on the positive
+axis, and define
+\[
+ P_c=\int_0^1(1-ca)^h\,da,\quad m_c=cP_c=\frac{1-(1-c)^{h+1}}{h+1},
+ \quad Z_c^*=\frac{\min(Z_h,c)}{m_c},\quad R_c=d+DZ_c^* .
+\]
+Use the limit $Z_0^*=1$ and put $F_i=F_i(c)=\E R_c^i$,
+$v(c)=\Var Z_c^*$. These are scalar model quantities. For $i\ge1$,
+\[
+ \E (Z_c^*)^i=\frac i{P_c^i}\int_0^1 a^{i-1}(1-ca)^h\,da .
+\]
+In particular $\E Z_c^*=1$. As $c$ increases, $m_c$ increases and
+$P_c$ decreases. The survival $(1-m_ca)^h$ up to $1/P_c$ decreases
+on the common range while its upper endpoint increases. Thus the
+difference of survivals for the larger minus the smaller parameter
+has signs minus, plus. By the equal means, expectations of convex
+functions increase, as is seen by subtracting a constant from the
+derivative at the crossing before integrating against the difference.
+This applies to $F_2,F_3,F_5,F_{-1}$ and to $F_3-F_2$ since $d\ge1/3$.
+
+Choose $c$ by $v(c)=v$, possible by continuity from $0$ to $h/(h+2)$.
+Up to $1/P_c$ compare $S^{1/h}$ to $1-m_ca$, stopping the former
+at the end of its support. By concavity and agreement at zero,
+$S$ minus the model survival has signs plus, minus up to the cutoff,
+and is nonnegative thereafter. The integrals against one and the
+identity vanish. Hence unless the laws agree all three signs occur.
+This gives the peak bound in
+\begin{equation}\label{eq:capmatch}
+ f(0)\ge 1/P_c,\qquad U\phi(R)\ge\E\phi(R_c)
+ \quad\text{for convex }\phi'\text{ on }[d,\infty).
+\end{equation}
+For the second assertion integrate against the survival difference
+after subtracting from the derivative of $\phi(d+Da)$ its secant
+through the two sign changes. For concave derivative the inequality
+reverses. In particular $W\le F_{-1}-1$.
+
+For numerical use put $Q=1+dm_c/D$. Polynomial division when
+integrating $a^{h-1}/(Q-a)$ from $1-c$ to one, and the atom at
+the cutoff, give
+\begin{align}
+ F_{-1}-1&=\frac{hm_c}{D}
+ \left[Q^{h-1}\log(1+D/(dP_c))
+ -\sum_{i=1}^{h-1}Q^{h-1-i}\frac{1-(1-c)^i}{i}\right]\nonumber\\
+ &\quad +(1-c)^hP_c/(D+dP_c)-1 .\label{eq:inverse}
+\end{align}
+Write $W_{12}(c)$ for the right side with logarithm replaced by
+\begin{equation}\label{eq:atanh}
+ 2\sum_{i=0}^{11}\frac{r_*^{2i+1}}{2i+1}
+ +\frac{2r_*^{25}}{25(1-r_*^2)},\qquad
+ r_*=\frac{D}{D+2dP_c}.
+\end{equation}
+This upper bound follows by the hyperbolic arctangent series.
+
+\begin{lemma}\label{lem:tail}
+For the matched parameter, $hm_c\le3v$, and $m_c/v(c)$ is
+nonincreasing on $0<c\le1$. We have the sharp bound
+\[
+ U\{f\le r\}\le 1-(1-m_cr)^h\qquad(0\le r\le1/3).
+\]
+\end{lemma}
+\begin{proof}
+Write $V(m_c)=v(c)$ and $\psi(s)=1-(1-(h+1)s)^{1/(h+1)}$,
+the inverse to $c\mapsto m_c$. By survival integration and substitution,
+\[
+ 1+V(m_c)=\frac2{m_c^2}\int_0^c y(1-y)^h\,dy
+          =\frac2{m_c^2}\int_0^{m_c}\psi(s)\,ds .
+\]
+The series for $\psi$ begins with $s+hs^2/2$ and has positive
+coefficients thereafter. Hence $V$ increases strictly and $V(m)/m$
+increases from $h/3$, including the far endpoint by continuity.
+
+Take $0<r\le1/3$ with $S(r)<1$ and a supporting line $1-t_0(x-a)$
+to $S^{1/h}$ at $r$. We have $t_0>0$ and $0\le a<r$. Therefore
+$f$ is stochastically dominated by $a+Z_h/t_0$. In particular
+$m'=t_0(1-a)\le \E Z_h$. Cap this upper envelope at a single
+endpoint to make its mean one, obtaining
+$a+\min(Z_h,\psi(m'))/t_0$. Its second moment is at most that
+of $f$, since the survival difference (actual minus capped) is
+nonpositive before that endpoint and nonnegative afterwards,
+with integral zero. Thus
+\[
+ v\ge(1-a)^2 V(m')\ge V(t_0(1-a)^3).
+\]
+As $(1-a)^3\ge1-3a\ge(r-a)/r$, we get $m_cr\ge t_0(r-a)$.
+Use equality at the point of contact. There are no atoms below one
+by continuity of the root on the interior and positivity of $f$
+in the base interior, which also settles $r=0$ and $S(r)=1$.
+The matched cap itself attains equality, for example by taking
+$Z_h=1-|X|$ on a uniform Euclidean unit ball.
+\end{proof}
+
+Consequently any nonnegative nonincreasing cost supported on
+$[0,1/3]$ can be integrated against $hm_c(1-m_ca)^{h-1}\,da$
+for an upper bound, by layer integration. For a different estimate
+on the longer interval $[0,1]$, apply \eqref{eq:capmatch}
+to $(1-R)_+^3$, whose derivative is concave. The cap has density
+at most $hm_c$ in the $f$ variable up to one. Therefore
+\begin{equation}\label{eq:near}
+ U(1-R)_+^3\le 3Dz/4,\quad w\ge-3Dz/4,\quad
+ W/z\le1+3D/(4d).
+\end{equation}
+Here $W=z+U[(1-R)^3/R]$.
+
+\section{Dimensions sixty and above}
+
+Suppose $n\ge60$ and $\det C\le1/u$. Then $D\le d_0=.091$,
+$q_n\le1-2D/3$ by substitution. By \eqref{eq:full},
+\eqref{eq:reverse} and $\ell-j=\tr(HJ)$,
+\begin{align*}
+ \ell+\log u &\le K_nW/6+\sqrt{K_nWK_hz}/3
+ \le K_n(z/6+W/3)\\
+ &\le 5.49(1-2D/3)(1/2+D/(4d))z\le2.745z .
+\end{align*}
+On the other hand $s\le t\le\sqrt{13.5/(n+6)}<.46$ by
+\eqref{eq:full}, $W\le z/d$ and $z\le D^2$. Put
+$A=3(2z+w)/(1+3z+w)$. Then $0\le A\le6D^2(1+D)$ since
+$2z+w=(2-3D)z+D^3(Uf^3-1)$ and $Uf^3\le6$.
+By \eqref{eq:basic}--\eqref{eq:ell} and $M\le s/d$,
+\[
+ \ell+\log u\ge A-\log(1+3z+w)+(3-1/d-A)s+\log(1-s).
+\]
+The last two terms sum to at least zero, since $3-1/d-A>1.8$
+and $1.8\cdot.46>-\log(.54)$, followed by concavity in $s$.
+The first difference increases with $w$ since its derivative has
+numerator $2-w$ and $w\le 5D^3$. Substitute $w_0=-3Dz/4$,
+write $x_0=3z+w_0$ and use
+$\log(1+x_0)\le x_0-x_0^2/(2(1+x_0))$ to get
+\[
+ A-\log(1+3z+w)\ge
+ \frac{3z+2w_0-x_0^2/2}{1+x_0}
+ \ge z\frac{3-1.5d_0-4.5d_0^2}{1+3d_0^2}>2.745z .
+\]
+This proves the strict comparison in these dimensions.
+
+\section{Matching chords on a ray}\label{sec:radial}
+
+In low dimensions $s/d$ may be too large an upper bound for $U m^2$.
+To compare $U m^2$ with $s/b_*$ at a threshold $b_*>d$, pair a short
+chord with a longer one on the same ray. We give the argument including a possible unpaired outer tail.
+
+On each ray from the origin $R$ is concave and nonincreasing, with
+$R(0)\ge1$. Match each outer radius $X_1$ with $R(X_1)=b_*-a<b_*$
+to the inner radius $X_2$ with $R(X_2)=b_*+g(a)$.
+Here $g$ is smooth and strictly increasing on its open domain with
+continuous endpoint limits, starting from zero, and $0<g(a)<B_0\le R(0)-b_*$.
+Below the maximum the levels on the ray are unique. By concavity
+$|dX_2/dX_1|\ge g'(a)$ almost everywhere since the absolute slope
+on the outer interval dominates that on the inner interval.
+One may make this substitution on compact interior subintervals
+and exhaust the open ranges, since there the radial function and its
+inverse are locally Lipschitz. The minimum allowed level $d$ is
+unattained in the interior by concavity and $R(0)\ge1$.
+
+Set $\rho_*=X_2/X_1$ and $\sigma=(B_0-g(a))/(B_0+a)$.
+Concavity of $R$ and $R\pm m/p$ between $0$ and $X_1$ gives
+\begin{equation}\label{eq:pair}
+ 0<\sigma\le\rho_*<1,\qquad
+ |m(X_1)-m(X_2)/\rho_*|\le p(B_0+a)(1-\sigma/\rho_*).
+\end{equation}
+Indeed replacing $R(0)-b_*$ by $B_0$ only enlarges this last
+upper bound. Against the outer radial weight $X_1^{n-2}dX_1$ the
+paired contribution to $b_* U m^2-s$ is bounded above by
+\[
+ a\left[m(X_1)^2-J_*\big(m(X_2)/\rho_*\big)^2\right],
+ \qquad J_*=\frac{g(a)}a g'(a)\rho_*^n .
+\]
+Unpaired inner points contribute nonpositively. When $J_*>1$,
+completing the square bounds the display by
+\begin{equation}\label{eq:paircost}
+ p^2 a(B_0+a)^2\frac{(1-\sigma/\rho_*)^2}{1-1/J_*}.
+\end{equation}
+In our uses $J_*=1$ can occur only at $\rho_*=\sigma$, where
+the paired contribution is nonpositive by \eqref{eq:pair}.
+
+
+Take $e>0$ with $B_0=(n+1)e\le\rho-b_*$. On $0<a<e$ choose
+the matching by
+\[
+ \int_0^{g(a)} y(B_0-y)^n\,dy=\int_0^a y(B_0+y)^n\,dy .
+\]
+The function $B_0r^{n+1}/(n+1)-r^{n+2}/(n+2)$ takes equal
+values at $B_0-g(a)$ and $B_0+a$. It is zero at $0$ and
+$B_0+e$, increasing up to $B_0$ and decreasing thereafter.
+Hence $g$ is smooth and strictly increasing on the open interval $(0,e)$
+with continuous endpoint limits $g(0^+)=0$ and $g(e^-)=B_0$, and
+$J_*=(\rho_*/\sigma)^n$ on $(0,e)$ by differentiation. Write
+$S_k(\sigma)=\sum_{i=0}^k\sigma^i$. By \eqref{eq:paircost},
+since $(1-r)/S_{n-1}(r)$ decreases and $\sigma/\rho_*\ge\sigma$,
+the paired contribution is at most $p^2e^3\Phi_n(q)$ where
+\begin{equation}\label{eq:nonlinear}
+ q=\frac ae=1-\frac{(n+2)\sigma^{n+1}}{S_{n+1}(\sigma)},\qquad
+ \Phi_n(q)=q(n+1+q)^2\frac{1-\sigma}{S_{n-1}(\sigma)} .
+\end{equation}
+The first identity follows from the equal values of the primitive.
+As $\sigma$ goes from zero to one, $q$ decreases from one to zero.
+In particular $\Phi_n$ increases in $q$.
+
+For full pairing take $b_*=d+D\delta$, $e=D\delta$, with
+$0<\delta\le\min(1/3,f(0)/(n+2))$. Since $q=1-f/\delta$ on
+the paired outer range, Lemma~\ref{lem:tail} gives
+\begin{equation}\label{eq:pairdone}
+ M\le s/b_*+\epsilon u z,\qquad
+ \epsilon=\frac{9D\delta^4}{b_*}\frac{hm_c}{3v}\,I_n,\quad
+ I_n\ge\int_0^1\Phi_n(q)\,dq .
+\end{equation}
+Indeed integrating against $hm_c\,df$ costs at most
+$3uD^3\delta^4hm_c I_n$. When $e<b_*-d$ we bound the unpaired
+outer range separately in Section~\ref{sec:three}.
+
+\section{A common test in dimensions four through fifty-nine}\label{sec:primary}
+
+Set $x=\sqrt z>0$, $y=(1-u)/x$, so $u=1-xy$ and
+$T=2(y-ux)=2t/x\ge0$. By \eqref{eq:full},
+$T^2\le1.5n/(1-D)=1.5(n+6)$, whence $0\le y\le12$.
+Use the matched cap of Section~\ref{sec:cap} and the full pairing
+of Section~\ref{sec:radial}. Choose $a>0$ with $UR^3\ge1+az$.
+As $s\le1-u(1+az)$, equations \eqref{eq:ell} and
+\eqref{eq:pairdone} imply
+\begin{align}
+ y/x&\ge a/(1+a x^2),&
+ \Lambda:=\ell/x&\ge L:=\beta y+ux\,e_*,\nonumber\\
+ \beta&=3-1/b_*,& e_*&=a/b_*-3-\epsilon .
+ \label{eq:L}
+\end{align}
+We use choices with $\beta\ge1$, $e_*>0$ and $b_*^2\le2d^2$.
+
+The same pairing improves the conditional variance. The tangent
+$R^3\ge3b_*^2R-2b_*^3$ gives
+$U(R^3m^2)\ge b_*^2s-2b_*^3\epsilon u z$.
+Substitute $s=1-uUR^3$ in \eqref{eq:trace}. The third derivative
+of $.8R^5-4b_*^2R^3$ is $48R^2-24b_*^2\ge0$ on $[d,\infty)$.
+Thus \eqref{eq:capmatch} applied to this combination yields
+\begin{equation}\label{eq:floor}
+ \alpha\ge4u b_*^2+u^2\left[.8\E R_c^5-4b_*^2\E R_c^3
+                                   -8b_*^3\epsilon z\right].
+\end{equation}
+
+\subsection*{A determinant test using centered eigenvalues}
+
+Use $F$ and $\lambda$ as in \eqref{eq:cond}. Take $V\ge K_nW/z$.
+By that inequality
+\[
+ \tr H^2/z+\eta T^2+(\Lambda-T)^2+
+          \lambda(\Lambda-(1+\eta)T)^2\le V .
+\]
+Put $A=1+\lambda+1/h$, $B_1=1+\lambda(1+\eta)$.
+Completing squares and minimizing over $\Lambda\ge L$ gives
+\begin{align}
+ \tr H^2/z&\le M_*:=V-
+  \left(\eta+\frac{\lambda\eta^2}{1+\lambda}\right)T^2
+  -(1+\lambda)(L-B_1T/(1+\lambda))_+^2,\nonumber\\
+ \tr[(H-(\ell/h)I_h)^2]/z&\le S_*:=V-
+ \left(\eta+\frac{1+\eta}{h}\right)\frac{B_1}{A}T^2
+ -A(L-B_1 T/A)_+^2 .
+ \label{eq:scatter}
+\end{align}
+The second bound includes $\Lambda^2/h$ in the minimized cost.
+By \eqref{eq:reverse} and $\ell-j=\tr(HJ)$,
+$j/x\ge L-x\sqrt{M_* K_h}$. Hence
+\[
+ \tr[(J-(j/h)I_h)^2]/z\le
+ N_*:=K_h-(\eta_h+1/h)(L-x\sqrt{M_* K_h})_+^2.
+\]
+Negative bounds exclude a point. Pair the two traceless parts to get
+\[
+ (\ell-j)(1+\ell/h)\le\ell^2/h+z\sqrt{S_* N_*}.
+\]
+Insert this in \eqref{eq:reverse} and then use $\ell\ge xL$.
+Indeed $v_1-v_1^2/(3(h+v_1))$ increases for $v_1\ge0$, and the
+negative term with $\sqrt{S_* N_*}$ increases as well.
+
+For $0\le r<1$ write
+$C_0(r)=\sum_{i=0}^6 r^i/(i+2)+r^7/(9(1-r))$.
+Since $-\log u\le xy+x^2y^2 C_0(xy)$, the desired
+$\log\det C+\log u>0$ follows if
+\begin{equation}\label{eq:sufficient}
+ (\beta-1)y/x+u e_*-y^2 C_0(xy)>
+ \frac{M_*}6+\frac{L^2/h+\sqrt{S_*N_*}}{3(1+xL/h)} .
+\end{equation}
+
+\subsection*{Two bounds from inverse eigenvalues}
+
+Denote the left hand side of \eqref{eq:sufficient} by $G_*$.
+Suppose $\det C\le1/u$. Then
+\[
+ G_*\le (xL+\log u)/z\le (\ell-\log\det C)/z,\qquad
+ \tr J^2/z\le N_0:=K_h-\eta_h(L-x\sqrt{M_*K_h})_+^2 .
+\]
+For an eigenvalue $p_1$ of $H$ we have $-1<p_1\le r_1=x\sqrt{M_*}$.
+Integrating $t_1/(1+t_1)$ between zero and $p_1$ gives
+\[
+ p_1-\log(1+p_1)\le
+ \left(\frac{p_1}{1+p_1}\right)^2(1+r_1)(1/2+r_1/6).
+\]
+For $p_1\le0$ bound $1+t_1$ below by $1+p_1$.
+For $p_1\ge0$ use $\log(1+p_1)\ge p_1-p_1^2/2+p_1^3/(3(1+p_1))$
+from the integral remainder. Summing gives the first bound
+\begin{equation}\label{eq:invcost}
+ G_*\le N_0(1+r_1)(1/2+r_1/6).
+\end{equation}
+
+To sharpen this estimate when the eigenvalues are small we use
+a fourth moment bound. Every eigenvalue $q$ of $J$ satisfies
+\begin{equation}\label{eq:fourth}
+ |q|\le x\sqrt{6(h+1)(h+2)/((h+3)(h+4))-1}.
+\end{equation}
+Indeed $q=U[(1-R)(Z^2-1)]$ for a variance-one linear coordinate $Z$
+of the uniform base. The density of $|Z|$ has concave $(h-1)$-st
+root on its support $[0,T_0]$. Its ratio to $(1-y/T_0)^{h-1}$
+is nondecreasing by the chord inequality. Hence the second moment
+is at least $2T_0^2/((h+1)(h+2))$ by comparison with this density
+after normalization. Thus $T_0\le T_*=\sqrt{(h+1)(h+2)/2}$.
+Compare instead with $h(1-y/T_*)_+^{h-1}/T_*$, with second moment
+one. By concavity against an affine root, the density difference
+has signs minus, plus, minus, allowing empty intervals. Equal mass
+and second moments force all signs unless the densities agree.
+Multiply by $(y^2-a^2)(y^2-b^2)$ for the two crossings $a,b$ to
+bound $UZ^4$ by the comparison fourth moment
+$6(h+1)(h+2)/((h+3)(h+4))$. Apply Cauchy--Schwarz.
+
+Take $0<r<1$ bounding $|q|$ and write $a_0=r/h$.
+For $0\le b_0\le(2+r)(1-r)^2/(6(1+r))$, put
+\[
+ F(q)=\frac q{1-q}+\log(1-q)-b_0\left(\frac q{1-q}\right)^2.
+\]
+Then $F'''(q)=[2(2+q)(1-q)-12b_0(1+q)]/(1-q)^5\ge0$ on
+$[-r,r]$, since $(2+q)/(1+q)$ and $1-q$ decrease there.
+The quadratic interpolating $F$ at $r$ and doubly at $-a_0$ is a
+majorant by the sign of the remainder $(q+a_0)^2(q-r)F'''(\xi)/6$.
+In particular if
+\[
+ A_0\ge\frac{F(r)-F(-a_0)}{(r+a_0)^2}-\frac{F'(-a_0)}{r+a_0},
+ \quad B_0=F'(-a_0)+2a_0 A_0,\quad
+ C_*\ge h[F(-a_0)+a_0F'(-a_0)+a_0^2A_0],
+\]
+then $\sum F(q)\le A_0\tr J^2+B_0 j+C_*$. Integration gives
+$-\log(1-q)\ge q+q^2/(2(1+r))$. Summing and using the assumed
+determinant bound yields $j\le-\log u-\tr J^2/(2(1+r))$.
+For $B_0\ge0$ our second necessary inequality is therefore
+\begin{equation}\label{eq:hermite}
+ G_*\le b_0 M_*+
+   \left(A_0-\frac{B_0}{2(1+r)}\right)_+ N_0
+   +B_0\frac{-\log u}{z}+\frac{C_*}{z}.
+\end{equation}
+
+\subsection*{A direct product test when \texorpdfstring{$n=4$}{n=4}}
+
+Here $h=3$. For $g=1+xL/3>x\sqrt{2S_*/3}$,
+\begin{align}
+ (u\det C-1)/z\ \ge{}&
+ (\beta-1)y/x+u e_*-yL\nonumber\\
+ &+u\left[L^2/3+xL^3/27-gS_*/2-xS_*\sqrt{S_*/6}/3\right].
+ \label{eq:product}
+\end{align}
+Subtract their common mean from the three eigenvalues of $C$.
+The remainders sum to zero and have squared norm $b\le zS_*$.
+Each is at least $-\sqrt{2b/3}$ by Cauchy--Schwarz, so we can
+reduce the common mean to $g$ while retaining positivity.
+Their pairwise products sum to $-b/2$ and their product is at least
+$-b\sqrt{b/6}/3$, by nonnegativity of the cubic discriminant
+$b^3/2-27(\text{product})^2$. Expand the resulting lower bound
+for the product after adding $g$ back.
+
+\subsection*{Rational verification on the cap and the scale}
+
+Every finite decimal below is exact. Use the following steps on a closed rectangle
+$[c_-,c_+]\times[l,m]$ in $(c,y)$, starting at $[0,1]\times[0,12]$.
+An accepted rectangle may be infeasible. Use exact rational arithmetic,
+rounding only where specified. Define
+$\operatorname{up}(a)=(1+\lfloor\sqrt{\lfloor10^{16}a\rfloor}\rfloor)/10^8$.
+
+\begin{enumerate}
+\item At $c_-$ round $1/P_c,v(c),F_3,F_5$ down to
+multiples of $10^{-10}$ to obtain $p_*,v_-,F_{3,-},F_{5,-}$.
+At $c_+$ round $v(c),F_3,W_{12}(c)$ up to multiples of
+$10^{-10}$ to get $v_+,F_{3,+},W_+$. These bound the corresponding
+moments by the monotonicity proved in Section~\ref{sec:cap}, with
+$W_+$ bounding $W$. Put
+\[
+ x_-=D(\operatorname{up}(v_-)-10^{-8}),\quad
+ x_+=D\operatorname{up}(v_+),\quad
+ a=\max\left(3-3D/4,\frac{F_{3,-}-1}{x_+^2}\right).
+\]
+This $a$ works on the whole box by \eqref{eq:near} and
+\eqref{eq:capmatch}. Set $f_*=a/(1+a x_+^2)$.
+Accept if $x_- l\ge1$ or $m<x_- f_*$. Otherwise use
+\[
+ l'=\max(l,x_- f_*),\quad u_-=(1-x_+m)_+,\quad u_+=1-x_-l'.
+\]
+
+\item Take $\delta=\min(11/40,p_* /(n+2))$. In \eqref{eq:pairdone}
+use the lesser of one and $hm_{c_-}/(3v_-)$ rounded up to a multiple
+of $10^{-10}$ in place of $hm_c/(3v)$, using one if $v_-=0$.
+This works by Lemma~\ref{lem:tail}. For $I_n$ divide the unit
+$\sigma$ interval in \eqref{eq:nonlinear} into 256 equal parts.
+Multiply $\Phi_n$ at the smaller $\sigma$ by the decrease in $q$
+on each part. Round each product up to a multiple of $10^{-10}$ and
+sum. Form $b_*,\epsilon,\beta,e_*$ by \eqref{eq:pairdone} and
+\eqref{eq:L} using the same $a$ throughout.
+Check $\beta\ge1$, $e_*>0$ and $b_*^2\le2d^2$. Use
+\begin{align*}
+ L_-&=\beta l'+u_- x_- e_*, &L_+&=\beta m+u_+ x_+ e_*,\\
+ T_-&=2(l'-u_+ x_+)_+, &T_+&=2(m-u_-x_-).
+\end{align*}
+Accept if $T_+<T_-$.
+
+\item In \eqref{eq:floor} use $F_{5,-},F_{3,+},x_+^2$ for
+the two moments and $z$. Take the minimum over $u_-,u_+$, clipping
+the answer to $[0,1.5]$ to define $F$, since the quadratic is
+concave or increasing on the nonnegative axis. Check $(1+\eta)F<K_n$
+and compute $\lambda$. Take $V=K_n(1+3D/(4d))$ by \eqref{eq:near}.
+When $x_->0$ decrease this to $\min(V,K_n W_+/x_-^2)$.
+
+\item In \eqref{eq:scatter} bound $M_*,S_*$ above by $M_+,S_+$
+using $T_-$ in the direct squares and $L_-,T_+$ inside the
+positive parts. Accept if either is negative. If $u_-=0$ the
+primary test now ends without acceptance. Otherwise set
+\[
+ D_*=(L_--x_+\operatorname{up}(M_+K_h))_+^2,\quad
+ N_+=K_h-(\eta_h+1/h)D_*,\qquad N_{0,+}=K_h-\eta_h D_*.
+\]
+Accept if $N_+<0$. For the remaining tests use
+$Y_0=\max(f_*,l'/x_+)$ as a lower bound on $y/x$ and
+\[
+ G_-=(\beta-1)Y_0+u_-e_*-m^2 C_0(x_+m)\le G_* .
+\]
+For \eqref{eq:sufficient} and \eqref{eq:invcost} accept if
+$G_-$ exceeds either of
+\[
+ \frac{M_+}6+\frac{L_+^2/h+\operatorname{up}(S_+N_+)}{3(1+x_- L_-/h)},
+ \qquad N_{0,+}(1+r_1)(1/2+r_1/6),\qquad r_1=x_+\operatorname{up}(M_+).
+\]
+
+\item For \eqref{eq:hermite} take the bound in \eqref{eq:fourth}
+using $x_+$ and $\operatorname{up}$, rounding the resulting
+product up to a multiple of $10^{-10}$ for $r$. Skip this step
+if $r\ge.6$ or $x_-=0$. Try both endpoints of the range of $b_0$.
+For $A_0$ use its displayed lower limit with an upper bound on
+$F(r)$ and a lower bound on $F(-a_0)$. For $C_*$ use the displayed
+limit with an upper bound on $F(-a_0)$. For these bounds truncate
+$\log(1-r)$ after degree ten and $\log(1+a_0)$ after degrees eight
+and seven for lower and upper respectively. Compute $F'(-a_0)$
+exactly. If $B_0,C_*\ge0$, accept if $G_-$ exceeds the right
+side of \eqref{eq:hermite} with $M_+,N_{0,+}$, $C_*/x_-^2$
+and the bound $-\log u/z\le m/x_-+m^2 C_0(x_+m)$.
+
+\item In dimension four only, if $1+x_-L_-/3>x_+\operatorname{up}(2S_+/3)$,
+apply \eqref{eq:product}. Bound its first line below by
+$(\beta-1)Y_0+u_- e_*-m L_+$. In the bracket use $L_-,x_-$ in the
+positive terms and $L_+,x_+,S_+$ and $\operatorname{up}$ in
+the subtractions. Multiply the resulting bracket by each endpoint
+of $u$, keeping the lesser value. Accept if the resulting sum
+is strictly positive.
+\end{enumerate}
+
+For $n=4$ also try Section~\ref{sec:four} on unaccepted rectangles.
+For each $n$ bisect every remaining rectangle along $c$ if
+$2(c_+-c_-)\ge m-l$, otherwise along $y$, testing both children.
+Start at depth zero and fail for any unaccepted rectangle at depth
+42. For $5\le n\le59$ the primary test alone accepts every terminal
+rectangle, reaching attained outer depth at most 30. The counts in ascending order of $n$ follow.
+\[
+\begin{array}{c|rrrrrrrrrrr}
+5\text{--}15&31881&16117&13607&11434&9415&7813&6385&5322&4359&3555&2836\\
+16\text{--}26&2078&1645&1289&1006&816&601&441&344&263&222&185\\
+27\text{--}37&143&122&114&95&81&74&65&57&53&45&43\\
+38\text{--}48&38&33&30&30&24&22&20&18&18&16&14\\
+49\text{--}59&14&14&14&13&13&13&10&10&10&10&10
+\end{array}
+\]
+This proves Theorem~\ref{th:seg} for $n\ge5$.
+
+\section{Dimension three}\label{sec:three}
+
+Here $h=2$, $D=2/3$, $d=1/3$ and $P_c=1-c+c^2/3$.
+Assume for contradiction that $P_*=\det C\le 1/u$. We will use
+the full covariance test and a sharper estimate in the reverse
+direction. For the latter, even the sharp planar variance bound
+leaves room for improvement because the chord width is concave.
+
+\subsection*{Two bounds on the chord midpoints}
+
+We give two choices of $b_*,E$ for which
+\begin{equation}\label{eq:threemid}
+ M\le (s+uE)/b_* .
+\end{equation}
+The first adapts to the lower bound for the peak. Use
+\begin{equation}\label{eq:threefull}
+ 0<\delta\le\min(1/3,1/(5P_c)),\qquad
+ b_*=d+D\delta,\qquad E=6m_cD^3\delta^4\cdot2.64 .
+\end{equation}
+Indeed $\rho\ge b_*+4D\delta$. Recall the nonlinear pairing on
+rays. With $e>0$ and $\rho\ge b_*+4e$ its bound for the contribution
+to $b_* M-s$ at $0<a=b_*-R<e$ is $p^2e^3 G(a/e)$, where
+\[
+ G(v_1)=v_1(4+v_1)^2\frac{1-\sigma}{1+\sigma+\sigma^2},
+ \qquad
+ v_1=1-\frac{5\sigma^4}{1+\sigma+\sigma^2+\sigma^3+\sigma^4}.
+\]
+This increases in $v_1$, and $\int_0^1G(v_1)\,dv_1<2.64$.
+For this last check split $[0,1]$ in $\sigma$ into 1024 equal
+intervals. Multiply $G$ at each left endpoint by the decrease in
+$v_1$ on the interval. Rounding each product up to a multiple of
+$10^{-11}$ and adding gives $263617415207/10^{11}$.
+For \eqref{eq:threefull} take $e=D\delta$. The entire outer range
+is paired, and the lower-tail estimate on $f$ allows integration
+against $2m_c\,df$ on $0\le f\le\delta$. Use $p^2=3u$ to obtain
+\eqref{eq:threemid}.
+
+The second choice is
+\begin{equation}\label{eq:threehalf}
+                   b_*=1/2,\qquad E=.15z .
+\end{equation}
+At this fixed threshold the supply of inner chords can run out.
+We include the details of the remaining tail. For $b_*\le1/2$
+the same lower-tail estimate gives integration against at most
+$3z\,da/D^3$ for nonnegative increasing costs in $a=b_*-R>0$,
+since $2m_c\le3v$ and $(b_*-d)/D\le1/3$. Set
+\[
+ A=\rho-1>0,\qquad C_1=18/D^3,\quad C_2=31C_1/2240 .
+\]
+For full pairing with $e=b_*-d$ we have
+\[
+         M-s/b_*\le \frac{C_2(4e)^4}{2b_*}uz
+\]
+by $2.64/4^4\le31/2240$. For $A\ge1/6$ this applies at
+$b_*=1/2$ and proves \eqref{eq:threehalf}.
+
+Let $0<A<1/6$. A supporting plane of $R+m/p$ at zero, also
+evaluated at $-X$, gives a vector $l$ with
+\[
+ |m/p-l^\top X|\le1+A-R .
+\]
+Since $U(RXm)=0$ and $U(RXX^\top)=I$, squaring and integrating
+against $R$ gives
+\[
+ |l|^2+s/(3u)\le A^2+(1-2A)z+w
+               \le A^2+(1-A)z-z^2/A .
+\]
+For the last step use Cauchy--Schwarz with weight $1+A-R$ on
+$R-1$, giving $Az-w\ge z^2/A$. Put $\xi=s/(uz)$.
+Maximizing the quadratic in $z\ge0$ now yields
+\[
+ |l^\top X|\le L=\sqrt{10\big(A^2+A(1-A-\xi/3)_+^2/4\big)} .
+\]
+Indeed any standardized coordinate on the body has squared support
+radius at most ten. For radius $T$ the density of its absolute value
+divided by $(1-x/T)^2$ is nondecreasing by concavity of the
+square root of section area. Thus its second moment is at least
+$T^2/10$ by comparison with the normalized reference density.
+
+At $b_*=1/2$ take $B=1/2+A$, $e=B/4$. The unpaired outer range
+$e<a\le1/6$ contributes at most $p^2a(B+a+L)^2$ per point.
+The combined bound is increasing in $a$, since $G(1)=25$.
+Alternatively pair the entire range at
+$b'=d+(D+A)/5$ and put $B'=4(b'-d)$. We obtain
+\begin{align}
+ \frac{M-2s}{uz}&\le C_2 B^4+
+        C_1\int_{B/4}^{1/6} a(B+a+L)^2\,da,\label{eq:threeshort}\\
+ \frac{M-2s}{uz}&\le C_2 (B')^4/(2b')+(1/b'-2)\xi .\label{eq:threeother}
+\end{align}
+If the left side exceeds $.30$, the second bound forces a lower
+bound on $\xi$, reducing $L$ in the first. Here is the full scalar
+check. Divide $[0,1/6]$ into 1024 equal intervals $[A_-,A_+]$.
+With subscripts denoting evaluation at these endpoints put
+\[
+ Q=C_2(B'_+)^4/(2b'_-),\qquad \xi_-=(.30-Q)/(1/b'_--2).
+\]
+Check $Q<.30$ and use $\xi\ge\xi_-$ in the formula for $L$.
+Use $A_-$ in the positive part, $A_+$ elsewhere, rounding the
+square root up by $(1+\lfloor\sqrt{\lfloor 10^{16}x\rfloor}\rfloor)/10^8$
+for radicand $x$. In \eqref{eq:threeshort} use $B_-$ in the lower
+integration limit and $B_+$ elsewhere. The right side is less than
+$.30$ throughout. The minimum margin occurs on interval 538
+numbered from zero. This contradiction proves \eqref{eq:threehalf}.
+
+
+\subsection*{Determinant estimates}
+
+Let $E_*=F_3-F_2$, $s_0=1-uF_3=t-uE_*$. We have
+\[
+ E_*\ge1.5z(1+z),\qquad s\le s_0,\qquad t\ge1.5(1-t)z .
+\]
+For the first estimate write $v=z/D^2$ and $r_0=1-c$.
+For the model variable $Z=(R_c-d)/D$, direct expansion of the
+moments gives
+\begin{align*}
+ &3240P_c^4\big(\E(Z-1)^3+3v/4-v^2\big)\\
+ &\qquad=c^2(13+78r_0+273r_0^2+310r_0^3+
+                  165r_0^4+60r_0^5+10r_0^6).
+\end{align*}
+Now $E_*=2z+D^3\E(Z-1)^3$. The other estimates follow by
+the matched cap comparison and $u=(1-t)/(1+z)$.
+
+Set $B_*=\ell-t=2t-M$. By \eqref{eq:threemid},
+\begin{equation}\label{eq:threeshift}
+ B_*\ge (2-1/b_*)t+u(E_*-E)/b_* .
+\end{equation}
+For \eqref{eq:threehalf} the right side is at least $2.7(1-t)z$.
+Let $B_0\ge0$ be at most the maximum of the right sides of
+\eqref{eq:threeshift} for the two choices. We claim
+\begin{equation}\label{eq:threealpha}
+ \alpha\ge .8u^2 F_5+4u\omega^2[3s_0-2\omega(2t-B_0)],
+ \qquad \omega=.36 .
+\end{equation}
+In \eqref{eq:trace} first use $R^3\ge3\omega^2 R-2\omega^3$
+in the term with $m^2$ and apply \eqref{eq:threemid} with
+the choice maximizing the lower bound in \eqref{eq:threeshift}.
+Substitute $s=1-uUR^3$ and compare the expectation of
+$.8R^5-4\omega^2(3-2\omega/b_*)R^3$ with its cap value. Its third
+derivative is nonnegative since $4\omega^2(3-2\omega/b_*)\le8d^2$
+for $b_*\le5/9$. The result gives \eqref{eq:threealpha} since
+$(s_0+uE)/b_*\le2t-B_0$.
+
+Use $K_3=183/70$, $\eta=110/219$ and put $r_*=1+2\eta$.
+For $0\le F\le\min(.9,\alpha)$ take $\lambda$ as in
+\eqref{eq:cond}. We have
+\begin{align}
+ 4t^2&\le (219/70-F)W,\label{eq:threeT}\\
+ P_*&\ge1+t+B_0+B_0^2+r_*t^2+
+                 \tfrac12\lambda(r_*t-B_0)^2-K_3W/2 .\label{eq:threeP}
+\end{align}
+Indeed \eqref{eq:threeT} is \eqref{eq:trace}. We have $W\le3z$
+and $W\le F_{-1}(1)-1<.3$, where the latter model bound at $c=1$
+is checked below. Thus $t^2\le2.35z$ and $t<1/2$.
+Use $P_*=1+\ell+(\ell^2-\tr H^2)/2$ and \eqref{eq:cond} to get
+\eqref{eq:threeP} with $B_*$ in place of $B_0$, then decrease
+$B_*$ to $B_0$ using $\lambda r_*t<1$.
+
+In the plane let $Z=C^{-1/2}X$. By Theorem~\ref{th:planar-var}
+we have $\Var_U(Z^\top N Z)\le2\tr N^2-.6(\tr N)^2$ for
+every symmetric matrix $N$. Use $N=(J+.75jI_2)/2$, so
+\[
+ F_*:=\tr J^2+.75j^2=1.75j^2-2j+2-2/P_*,
+ \qquad
+ \tr(NJ)=2\tr N^2-.6(\tr N)^2=F_*/2 .
+\]
+Thus $F_*\le2z$ by Cauchy--Schwarz against $1-R$. For any
+$\gamma\le1/2$ the tangent $1.75j^2\ge2\gamma j-4\gamma^2/7$
+and $j=2-(2+\ell)/P_*$ give
+\begin{equation}\label{eq:threereverse}
+ 0\ge F_*-2z\ge 2(1-\gamma)u(t+B_0)+(4\gamma-2)(1-u)
+                         -4\gamma^2/7-2z .
+\end{equation}
+Here the coefficient of $1/P_*$ is
+$2(1-\gamma)\ell+2-4\gamma\ge0$, so $1/P_*\ge u$ suffices.
+
+For $t\le3/40$ take $\gamma=7t/4$ and $B_0=2.7(1-t)z$.
+Since $z\le.73t$, the last expression in \eqref{eq:threereverse}
+multiplied by $1+z$ is
+\begin{align*}
+ &t^2(-.25+3.5t-1.75z)+z[5.4(1-1.75t)(1-t)^2+7t-4-2z]\\
+ &\qquad\ge z[2.35(-.25+2.22t)+1.4-14.71t]>0 ,
+\end{align*}
+a contradiction.
+
+
+\subsection*{Loss in the planar variance test}
+
+Write $j_1\ge j_2$ for the eigenvalues of $J$ and $g=j_1-j_2$.
+Suppose that
+\begin{equation}\label{eq:threespec}
+ z\le7/80,\qquad .20\le j_0\le j\le.32,\qquad .25\le g_0\le g .
+\end{equation}
+Since $g^2=2F_*-2.5j^2\le4z-2.5j^2\le.25$, the matrix $N$
+is positive semidefinite, with eigenvalues
+$b_1=5j/8+g/4$ and $b_2=5j/8-g/4$. Put
+\[
+ Q(Z)=Z^\top NZ,\qquad m_0=\tr N=5j/4,\qquad V_*=\max Q/b_1 .
+\]
+Then $3\le V_*\le6$ by Lemma~\ref{lem:planar-marginal}. Indeed $V_*$
+is at least the squared support along the top eigendirection, and
+every point of the whitened base has squared norm at most six.
+We use also the quantitative bound \eqref{eq:planar-deficit}
+from the proof of Theorem~\ref{th:planar-var},
+\[
+ \Var_U Q\le 2\tr N^2-.6m_0^2-(b_1-b_2)^2(6-V_*)^2/15 .
+\]
+To see the correction, write $Q=(b_1-b_2)Z_1^2+b_2|Z|^2$
+in the eigenbasis. The three bounds for the expansion are
+$\Var_U Z_1^2\le1.4-(6-V_*)^2/15$,
+$\Cov_U(Z_1^2,|Z|^2)\le.8$ and $\Var_U |Z|^2\le1.6$,
+by Lemma~\ref{lem:planar-marginal} and Theorem~\ref{th:planar-mixed}. Consequently
+\begin{equation}\label{eq:threefit}
+ U\big([(D+m_0-Q)-(R-d)]^2\big)
+ =z-2\tr(NJ)+\Var_U Q\le z-F_*/2-g_0^2(6-V_*)^2/60 .
+\end{equation}
+
+We bound this error from below on rays. Define
+\[
+ b_0=5j_0/8+g_0/4,\qquad
+ W_0(v_1)=\tfrac53(b_0v_1-5j_0/4-D)_+ .
+\]
+Choose a point $Z_0$ maximizing $Q$. Use rays from $Z_0$ in
+the half $Z_0^\top NZ\ge0$, and reflect the construction on the
+other half. Write $Z=Z_0+y_1(Z'-Z_0)$ with $Z'$ the other
+endpoint of a ray in the half. By polar integration around $Z_0$, $y_1$ has
+conditional density $2y_1$ on $[0,1]$ and the angular law over rays
+is weighted by the squared ray length $|Z'-Z_0|^2$. On each ray
+$D+m_0-Q=A'+B'y_1-K'y_1^2$, where
+$A'=D+m_0-b_1V_*$ and $K'=Q(Z'-Z_0)$. Under this
+squared-ray-length-weighted angular law, the angular mean of $K'$ is
+\begin{align*}
+ 2U[Q(Z-Z_0)\mid Z_0^\top NZ\ge0]
+ &=2(m_0+b_1V_*-2U|Z_0^\top NZ|)\\
+ &\le2m_0+2b_1V_*/3\le K_0:=11/5 .
+\end{align*}
+Indeed $Z_0^\top NZ$ has maximum $b_1 V_*$ by Cauchy--Schwarz
+for the form $N$. Its absolute first moment is at least a third
+of that maximum by comparison with the triangular density as in
+Lemma~\ref{lem:planar-marginal}. Also $m_0\le.4$ and $b_1\le.325$.
+
+The error in \eqref{eq:threefit} is at least $W_0(V_*)^3/165$.
+To prove this, assume $W_0(V_*)>0$, set $L^2=W_0(V_*)/K_0\le1$
+and note that $A'\le-.6K_0L^2$ since $V_*\ge3$.
+For the density $2y_1$ take
+\[
+ T(y_1)=-K_0(y_1-L)(y_1-3L/5)\mathbf1_{[0,L]}(y_1).
+\]
+Then $\E(Ty_1)=0$, $\E T<0$, $\E(Ty_1^2)>0$ and
+$\E T^2=K_0^2 L^6/75$. Along each ray $(R-d)/y_1$ is
+nonincreasing by concavity and nonnegativity. Subtracting its
+value at $3L/5$ against $Ty_1$ gives $\E[T(R-d)]\le0$.
+After averaging over the rays the pairing with $D+m_0-Q$ is
+at least the pairing with $-.6K_0L^2-K_0y_1^2$, which equals
+$\E T^2$ by the zero first moment. Cauchy--Schwarz gives
+the claimed bound.
+
+It follows that $2z-F_*$ is at least twice the minimum of
+$g_0^2(6-v_1)^2/60+W_0(v_1)^3/165$. Replace the second term
+by its tangent at $28/5$ and minimize the resulting quadratic
+over all reals. For $h_0=W_0(28/5)$ and $p_0=5b_0 h_0^2/165$,
+this gives
+\begin{equation}\label{eq:threegain}
+ 2z-F_*\ge I(j_0,g_0):=
+    2(h_0^3/165+2p_0/5-15p_0^2/g_0^2).
+\end{equation}
+
+
+\subsection*{Rational verification in dimension three}
+
+Start from $[0,1]\times[3/40,1/2]$ in $(c,t)$. On a closed
+rectangle use subscripts $-,+$ for lower and upper bounds.
+At the two endpoints in $c$ compute $P_c,m_c$, $z=F_2-1$,
+$F_3,F_5$ and $E_*$ exactly. In particular $E_*$ increases
+with $c$ by convexity of $x^3-x^2$ on $[d,\infty)$.
+For $W_+$ bound $F_{-1}-1$ at $c_+$ by
+\[
+ 3m_c[(1+m_c/2)\mathcal L-c]+(1-c)^2P_c/(D+P_c/3)-1 ,
+ \qquad
+ \mathcal L=2\left(\sum_{i=0}^{11}\frac{r^{2i+1}}{2i+1}
+                   +\frac{r^{25}}{25(1-r^2)}\right),
+\]
+with $r=1/(1+P_c)$, rounding the result up to a multiple
+of $10^{-11}$. This is the reciprocal cap bound and gives
+less than $.3$ at $c=1$. Put
+$u_-=(1-t_+)/(1+z_+)$ and $u_+=(1-t_-)/(1+z_-)$.
+Use the following tests in order, stopping at the first acceptance.
+\begin{enumerate}
+\item Accept if $u_-F_{3,-}>1$ or $4t_-^2>(219/70)W_+$.
+Otherwise form each of the two midpoint estimates in \eqref{eq:threeshift}
+using $E_{*,-}$, taking $\delta=\min(1/3,1/(5P_{c_-}))$ and $m_{c_+}$
+in $E$ for \eqref{eq:threefull}, and taking $z_+$ in \eqref{eq:threehalf}.
+Minimize each midpoint estimate separately over the four endpoint pairs
+$(t,u)\in\{t_-,t_+\}\times\{u_-,u_+\}$, then take $B_0$ to be the
+maximum of those two minima and zero.
+
+\item At the midpoint $t_m$ put
+\[
+ \gamma=\min\left(\tfrac12,\tfrac74
+       \left[2-\frac{(1-t_m)(2+t_m+B_0)}{1+z_+}\right]\right).
+\]
+Evaluate the last expression in \eqref{eq:threereverse}
+at $z_+$ and both endpoints of $t$, using $u=(1-t)/(1+z_+)$.
+The smaller value $R_0$ is a lower bound on $F_*-2z$,
+since the expression decreases in $z$ and is concave in $t$.
+Accept if $R_0>0$.
+
+\item Put $T_0=2+t_-+B_0$. Try this step only for
+$R_0>-.005$, $z_+\le7/80$, $2-u_-T_0\le.32$ and
+$u_-T_0^2\ge2$. Then $j\le2-u_-T_0$ and
+\[
+ g^2=(2+\ell)^2/P_*^2-4/P_*\ge(u_-T_0)^2-4u_-
+\]
+by monotonicity in $1/P_*\ge u_-$. Choose the largest
+hundredth $g_0$ from $.25$ to $.50$ whose square is at most
+this lower bound. Choose the largest hundredth $j_0$ from
+$.20$ to $.28$ with
+\[
+ 1.75j_0^2-2j_0+2-(4-2j_0)/T_0>2z_+ .
+\]
+Indeed $F_*$ is at least this left side with $j$ in place of
+$j_0$, since $2/P_*=(4-2j)/(2+\ell)$. That function decreases
+for $j\le.28$ by $T_0\ge2$. Thus $j>j_0$ and
+\eqref{eq:threespec} holds if both choices exist. In that case
+accept if $R_0+I(j_0,g_0)>0$ by \eqref{eq:threegain}.
+
+\item Take the right side of \eqref{eq:threealpha} with
+$F_{5,-}$, $F_{3,+}$ in $s_0=1-uF_3$, and $t_+$.
+Take the minimum over $u_-,u_+$, since the quadratic is
+concave or increasing for $u\ge0$. Clip the result to $[0,.9]$
+for $F$. Accept if $4t_-^2>(219/70-F)W_+$.
+
+\item Use this $F$ in $\lambda$ and put
+\[
+ N_0=B_0+B_0^2+r_*t_-^2+
+          \tfrac12\lambda(r_*t_- -B_0)_+^2-K_3 W_+/2 .
+\]
+Accept if $\min((1-t_-)N_0,(1-t_+)N_0)>t_+^2+z_+$.
+This gives $(1-t)P_*>1+z$ by \eqref{eq:threeP}.
+\end{enumerate}
+Otherwise bisect in $c$ if $c_+-c_->2(t_+-t_-)$ and in $t$
+otherwise. Require both halves to pass, with no further subdivision
+at depth 38 starting at zero. The five tests accept respectively
+28, 3343, 1170, 159 and 2193 terminal rectangles, accounting for
+all 6893, with attained outer depth 19. This proves the strict comparison in dimension three.
+
+\section{A directional estimate for the three-dimensional base}\label{sec:axis}
+
+Here $n=4$, $D=3/5$ and $d=2/5$. We need an upper bound on the
+largest eigenvalue of $J$ that uses both the variance $z$ and the
+peak $\rho=R(0)$. The observation is that the first and second powers
+of $R-d$ give two different convex bodies above the same base.
+Their projections bound the cost of fitting $R-d$ by a quadratic.
+
+For a unit vector $\theta\in\R^3$ set
+\[
+ S=(\theta^\top C^{-1/2}X)^2,\quad V_*=\max S,\quad L=R-d,
+ \qquad j_\theta=\theta^\top J\theta=D-U(LS).
+\]
+Thus $US=1$, $0\le L\le\rho-d$, $UL=D$ and $UL^2=D^2+z$.
+
+\begin{lemma}\label{lem:axis}
+For each row of Table~\ref{tab:axis} below take the parameters
+$b,q,e_0,\beta$ as specified there. The construction below gives
+numbers $g_0,g_*,g'$ independent of the body, with $g_0\le g_*$
+and $g'\ge0$. Put $z_*=11/200$. Then
+\[
+ \lambda_{\max}(J)\le r_{\rm axis}(z,\rho):=
+ \min_{\rm rows}\left\{\beta(\rho-d)+
+ \begin{cases}
+ g_0+(g_*-g_0)z/z_* & z\le z_*,\\
+ g_*+g'(z-z_*) & z>z_* .
+ \end{cases}\right\}
+\]
+In particular this bound is nondecreasing in both arguments.
+\end{lemma}
+
+\begin{proof}
+We first work with arbitrary $b,q,\beta>0$ and $0<e\le a<q$.
+
+\paragraph{The comparison laws.}
+For $i=1,2$ form the convex body over the whitened base by
+adjoining $i$ coordinates each in $[-L,L]$. Under uniform measure
+its horizontal density relative to the base law is $L^i/UL^i$.
+The projection in direction $\theta$ has unchanged support since
+$L$ is positive in the interior. Write $E_m$ for expectation
+at $S=V_* w^2$ with density $m(1-w)^{m-1}$ on $0\le w\le1$.
+Under the lifted law the density of $\sqrt{S/V_*}$ relative to
+this comparison with $m=3+i$ is nondecreasing. Indeed the
+$(m-1)$-st root of the ordinary density is concave by
+Brunn--Minkowski, so its ratio to $1-w$ is nondecreasing by
+the chord inequality to the right endpoint.
+
+Two consequences are
+\begin{align}
+ U(LS)&\ge \nu U[L\min(S,q)],&
+ 1\le\nu&\le \frac{V_*/15}{E_4\min(S,q)}, \label{eq:axisone}\\
+ U[L^2\delta(S)]&\ge (D^2+z)T,&
+ 0\le T&\le E_5\delta(S),\qquad
+ \delta(S)=\frac{(S-a)_+-(S-q)_+}{q-a}. \label{eq:axistwo}
+\end{align}
+For the first, take the largest allowed $\nu$. The function
+$S-\nu\min(S,q)$ has $E_4$-mean zero since $E_4 S=V_*/15$.
+Unless identically zero it changes sign from negative to positive.
+Multiplying by the nondecreasing density ratio gives a nonnegative
+integral. For the second use monotonicity of $\delta$.
+Both upper limits in \eqref{eq:axisone}--\eqref{eq:axistwo} increase
+weakly in $V_*$, since $\min(S,q)/V_*=\min(w^2,q/V_*)$ decreases.
+For any support bracket $v_-\le V_*\le v_+$ put
+\[
+ s_p=\min(1,\sqrt{p/v_-}),\qquad A(s)=v_-(1-s)^6(1+6s)/21.
+\]
+Admissible choices are
+\begin{equation}\label{eq:axistail}
+ \nu=\frac1{1-(1-s_q)^5(1+5s_q)},\qquad
+ T=\frac{A(s_a)-A(s_q)}{q-a}.
+\end{equation}
+Indeed at $V_*=v_-$ the moment $E_m(S-p)_+$ is
+$2v_-(1-s_p)^{m+1}(1+(m+1)s_p)/((m+1)(m+2))$
+by integrating $2v_-w(1-w)^m$ from $s_p$ to one.
+
+On the original base $3\le V_*\le10$ by comparison of the absolute
+projection with the uniform law and the law defining $E_3$.
+The density is nonincreasing, and its ratio to the latter density
+is nondecreasing. For $3\le v_+\le10$ choose $0\le k\le1$ with
+\[
+ m_0=1-k+k^2/3,\qquad v_+=m_0/(1/3-k/2+k^2/5).
+\]
+Existence follows by continuity. Write $E_+$ for expectation
+at $S=v_+ w^2$ with density $(1-kw)^2/m_0$ on $[0,1]$.
+Then $E_+S=1$ and for every convex $\psi$,
+\begin{equation}\label{eq:axisconvex}
+                         U\psi(S)\le E_+\psi(S).
+\end{equation}
+The difference of the densities of $\sqrt S$ (base minus model)
+has signs minus, plus, minus, allowing empty intervals. This
+follows from concavity of the first square root against the affine
+second square root and $V_*\le v_+$. Equal masses and second moments
+force both sign changes unless the laws agree. Subtract the secant of
+$\psi$ at the squares of the two crossing points to obtain the claim.
+
+\paragraph{Using the two lifts together.}
+Apply \eqref{eq:axisone} to $j_\theta=D-U(LS)$, and split
+$L^2$ into the parts weighted by $\delta$ and $1-\delta$.
+By \eqref{eq:axistwo},
+\begin{align*}
+ j_\theta
+ &\le D(1-\nu q)+\nu U[L(q-S)_+]\\
+ &\le D(1-\nu q)+\frac{\nu}{2b}
+       \left((D^2+z)(1-T)+U\psi(S)\right),\\
+ \psi(S)&=\sup_{0\le l\le\rho-d}
+             \{2b(q-S)_+l-(1-\delta(S))l^2\}.
+\end{align*}
+To check convexity, put $\phi(x)=x_+^2-(x-\rho+d)_+^2$.
+For $S\le a$ or $S\ge q$ we have $\psi(S)=\phi(b(q-S))$.
+On $[a,q]$ the maximum is
+$\phi(b(q-a))(q-S)/(q-a)$, the secant between the endpoint
+values. Thus $\psi$ is convex, since replacing a convex function
+by its secant on one interval preserves convexity.
+
+Apply \eqref{eq:axisconvex} before estimating this maximum.
+For $i=1,2$ let $I_i(p)=E_+(p-S)_+^i$.
+Set $B_0=\beta/\nu$, $\tau=B_0/I_1(e)$ and $W_0=\tau(e-S)_+$.
+On $S\le a$ split off $2bW_0l$ and complete the remaining square,
+giving
+\[
+ \psi(S)\le 2b(\rho-d)W_0+b^2(q-S-W_0)^2 .
+\]
+On $a<S<q$ use $\psi(S)\le b^2(q-a)(q-S)$. Since $W_0$ vanishes
+there, the combined quadratic with $W_0$ omitted, divided by $b^2$,
+is $(a-S)_+^2+(q-a)((q-S)_++(a-S)_+)$. Using $E_+W_0=B_0$
+gives
+\begin{align}
+ C_0&=I_2(a)+(q-a)(I_1(q)+I_1(a))-2B_0(q-e)
+                           +(\tau^2-2\tau)I_2(e),\nonumber\\
+ j_\theta&\le \beta(\rho-d)+G(z),\qquad
+ G(z)=D(1-\nu q)+\frac{\nu b}2 C_0+
+                       \frac{\nu(1-T)}{2b}(D^2+z). \label{eq:axisG}
+\end{align}
+In particular the coefficient of $\rho-d$ is the same on every
+support bracket, even though $\nu$ and $\tau$ can change.
+
+\paragraph{Eliminating the support.}
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{rrrr@{\hspace{2em}}rrrr}
+$b$&$q$&$e_0$&$\beta_0$&$b$&$q$&$e_0$&$\beta_0$\\ \hline
+2540&41621&15369&8860 &2388&36571&6276&2580\\
+2941&36515&13147&7162 &2598&33603&4904&1816\\
+3230&32498&10559&5301 &2777&31703&4454&1583\\
+3373&30813&9481&4566 &2960&29991&4037&1374\\
+3511&29320&8513&3929 &3144&28451&3647&1187\\
+3643&27998&7636&3374 &2246&35860&1557&351\\
+3766&26834&6837&2887 &2525&32564&1156&226\\
+3882&25806&6105&2459 &2716&30680&1055&198\\
+4090&24094&4815&1752 &&&&
+\end{tabular}
+\caption{Seventeen parameter choices, in two blocks. Divide every entry
+by $10^4$ and set $\beta=1.03\beta_0$, $a=3q/4$.}\label{tab:axis}
+\end{table}
+For each choice in Table~\ref{tab:axis} use $k=i/2048$ for
+$i=1,\dots,2048$ to obtain $v_+$ as above. Use the preceding value
+for $v_-$, starting at three. These endpoints increase to ten,
+as one checks by rational comparison. Use exact arithmetic apart
+from the following outward bounds. Round square roots down by
+$\lfloor\sqrt{\lfloor 10^{18}x\rfloor}\rfloor/10^9$ for radicand $x$,
+or up by adding $10^{-9}$ to this lower rounding. In
+\eqref{eq:axistail} round the root in $\nu$ up, and in $T$ round the
+root for $s_a$ up and the one for $s_q$ down. Cap at one after
+rounding, and increase a negative $T$ to zero. These choices only
+decrease the unrounded upper limits on $\nu,T$.
+
+For $p=v_+w^2$, $0\le w\le1$, integrate to obtain
+\begin{align*}
+ I_1(p)&=\frac{wp}{m_0}(2/3-kw/2+2k^2w^2/15),\\
+ I_2(p)&=\frac{wp^2}{m_0}(8/15-kw/3+8k^2w^2/105).
+\end{align*}
+For $p\ge v_+$ use $I_1(p)=p-1$ and
+$I_2(p)=p^2-2p+v_+^2(1/5-k/3+k^2/7)/m_0$.
+For $p=a,q$ below $v_+$ round $\sqrt{p/v_+}$ up to $w$, capped at
+one, and use the upper moments at $v_+w^2$. For $e$ round
+$\sqrt{e_0/v_+}$ down to $w$, check $0<e=v_+w^2\le a$ and use this
+$e$ exactly throughout, including in $\tau$.
+
+For each parameter choice, take the maxima over the 2048 brackets
+of $G(0)$, $G(z_*)$ and the slope of $G$ in \eqref{eq:axisG}
+with these substitutions. Round each maximum up to a multiple of
+$10^{-7}$ to obtain $g_0,g_*,g'$, respectively. For example the
+choice starting with $3766$ gives
+$-31083/5000000$, $339039/5000000$ and $112793/80000$.
+Each affine function lies below the interpolation of the endpoint
+bounds on $[0,z_*]$, and thereafter its slope is at most $g'$.
+This proves the lemma.
+\end{proof}
+
+\section{Dimension four}\label{sec:four}
+
+Here $D=3/5$, $d=2/5$ and $C$ is a $3\times3$ matrix.
+We use two consequences of this size. The trace and determinant
+of $C$ determine a quadratic relation between the traces of $J$
+and $J^2$. Also, an upper bound on just the largest eigenvalue
+of $J$ gives a second bound on its trace. In using the latter
+we keep the peak $\rho=R(0)$ as a parameter, both in the estimate of
+Lemma~\ref{lem:axis} and in the radial pairing.
+
+\subsection*{Determinant inequalities}
+
+Suppose $\Pi=\det C\le1/u$. Write $\tau=3+\ell$ and
+$G=\ell^2-\tr H^2$. The sums of the pairwise eigenvalue products
+of $C$ and $C^{-1}$ give
+\[
+ \Pi(3-j)=3+2\ell+G/2,\qquad
+ \tau/\Pi=3-2j+(j^2-\tr J^2)/2 .
+\]
+Since $\tr J^2+\eta_3j^2\le K_3z$, for any $0\le\gamma\le1$
+we have
+\begin{equation}\label{eq:fourinv}
+ 6-(4-2\gamma)j-\frac{\gamma^2}{1+\eta_3}
+            -2\tau/\Pi-K_3z\le0 .
+\end{equation}
+Indeed we used the lower tangent $2\gamma j-\gamma^2/(1+\eta_3)$
+to $(1+\eta_3)j^2$. Substituting the first identity yields
+\begin{equation}\label{eq:fourtan}
+ u\big[6(1-\gamma)+(6-4\gamma)\ell+(2-\gamma)G\big]
+ \le6(1-\gamma)+\frac{\gamma^2}{1+\eta_3}+K_3z .
+\end{equation}
+To see the direction, multiply \eqref{eq:fourinv} by $\Pi$ first.
+The right side in \eqref{eq:fourtan} is positive and $u\Pi\le1$.
+
+Alternatively let $0<r_0<1$ bound the largest eigenvalue of $J$ from
+above, and write $B_0=1/(1-r_0)$. Then $C\preceq B_0 I$ and
+\[
+ 0\le\det(B_0I-C)=B_0^3-B_0^2\tau+B_0\Pi(3-j)-\Pi .
+\]
+Thus $j\le2+r_0-B_0(\tau-B_0)/\Pi$. Given $\tau\ge\tau_0>0$,
+$u\ge u_-$ and $z\le z_+$, set $Q_0=B_0(\tau_0-B_0)$.
+Provided $(4-2\gamma)Q_0\ge2\tau_0$, we obtain
+\begin{equation}\label{eq:fourshift}
+ 6-(4-2\gamma)(2+r_0-u_-Q_0)
+ -\frac{\gamma^2}{1+\eta_3}-2u_-\tau_0-K_3 z_+\le0 .
+\end{equation}
+Indeed after substitution into \eqref{eq:fourinv} the numerator
+multiplying $1/\Pi$ is increasing in $\tau$ and nonnegative
+at $\tau_0$.
+
+There is also a direct product estimate. If $\rho\le\rho_+$ then
+$I=U(RXX^\top)\preceq\rho_+ C$. With $a_0=1/\rho_+$ this gives
+\begin{equation}\label{eq:fourcorners}
+ 1\ge u\Pi\ge u a_0 B_0(\tau-a_0-B_0).
+\end{equation}
+In fact $\Pi-a_0 B_0(\tau-a_0-B_0)$ is affine in each
+eigenvalue of $C$ separately.
+The difference vanishes at mixed corners of $[a_0,B_0]^3$ and is
+$a_0(B_0-a_0)^2$ or $B_0(B_0-a_0)^2$ at the two remaining corners.
+
+\subsection*{Pairing at a prescribed peak}
+
+Fix $\rho\in[\rho_-,\rho_+]$, $\rho_-\ge1$. Take
+\[
+ \delta=\min(11/40,(\rho_--d)/(6D)),\qquad b_*=d+D\delta .
+\]
+Then $\rho-b_*\ge5D\delta$ and $b_*^2\le2d^2$.
+Use the nonlinear pairing with these parameters. Its cost divided by
+$p^2(D\delta)^3$, on $f<\delta$, is bounded by the increasing
+function
+\[
+ \Phi(q)=q(5+q)^2\frac{1-\sigma}{1+\sigma+\sigma^2+\sigma^3},
+ \qquad q=1-f/\delta=1-\frac{6\sigma^5}{\sum_{i=0}^5\sigma^i}.
+\]
+Since $\delta\le1/3$, the lower-tail comparison allows us to
+integrate this bound against $3m_c(1-m_cf)^2\,df$.
+Changing variables to $q$ gives
+\begin{align}
+ b_* M&\le s+uE_*,\nonumber\\
+ E_*&=9m_cD^3\delta^4\int_0^1\Phi(q)
+              \big(1-m_c\delta(1-q)\big)^2\,dq .\label{eq:fourrad}
+\end{align}
+For an upper bound on the integral take
+$I_0+I_1m_c\delta+I_2(m_c\delta)^2$, with
+\[
+ I_0=\frac{17593474747593}{6250000000000},\quad
+ I_1=-\frac{9803312712597}{10^{13}},\quad
+ I_2=\frac{812741225539}{5\cdot10^{12}} .
+\]
+To obtain these numbers, use the 8192 equal intervals in $\sigma$
+between zero and one. On each resulting interval $[q_1,q_2]$ in
+increasing order of $q$, use the constant $\Phi(q_2)$.
+For $i=0,1,2$ round each contribution
+\[
+ (-1)^i\binom2i\Phi(q_2)
+ \frac{(1-q_1)^{i+1}-(1-q_2)^{i+1}}{i+1}
+\]
+up to a multiple of $10^{-14}$ and sum to obtain $I_i$. This first
+majorizes $\Phi$ against a nonnegative weight, then rounds the signed
+coefficients upwards.
+
+For $F_i=\E R_c^i$, equations \eqref{eq:basic}, \eqref{eq:ell}
+and the cap comparison now give
+\begin{align}
+ \ell &\ge (3-1/b_*)t+u(F_3-F_2-E_*)/b_*,\label{eq:fourline}\\
+ \alpha &\ge 4ub_*^2+u^2\big[.8 F_5-4b_*^2(F_3+2E_*)\big].
+ \label{eq:fourfloor}
+\end{align}
+For the first use $s\le t-u(F_3-F_2)$. For the second use
+$R^3\ge3b_*^2R-2b_*^3$ and \eqref{eq:fourrad} in \eqref{eq:trace},
+then compare $.8R^5-4b_*^2R^3$ with the cap as before.
+
+\subsection*{Additional tests on a rectangle}
+
+Apply the primary test first, with the pairing choice for $n=4$.
+For a rectangle not yet accepted, try the following tests if
+$c_+-c_-\le1/32$ and $y_+-y_-\le1/8$. Here $\lceil\cdot\rceil_i$
+and $\lfloor\cdot\rfloor_i$ round up and down to multiples of $10^{-i}$.
+Let $p_*$ be the primary lower bound on $1/P_c$. Use the original
+$y$ endpoints and the primary moment bounds $v_\pm,x_\pm$,
+$F_{3,\pm},F_{5,-},W_+$, where $W_+$ bounds $W$ using the
+reciprocal series at $c_+$. Set $z_\pm=D^2v_\pm$ and
+\[
+ t_-=\max(0,x_- y_-(1+z_-)-z_+),\qquad
+ t_+=\min(1,x_+ y_+(1+z_+)-z_-).
+\]
+Indeed $t=xy(1+z)-z$. Accept if $t_->t_+$ or
+$4t_-^2>4(K_4-4\mu)W_+$ by \eqref{eq:full}.
+If $t_+=1$, subdivide. Otherwise use
+$u_-=(1-t_+)/(1+z_+)$ and $u_+=(1-t_-)/(1+z_-)$ throughout the
+additional tests.
+
+On a peak interval $[\rho_-,\rho_+]$ take $\delta,b_*$ as
+in \eqref{eq:fourrad}. Use $m_-=\lfloor m_{c_-}\rfloor_{11}$
+and $m_+=\lceil m_{c_+}\rceil_{11}$ to form
+\[
+ E_+=\left\lceil9m_+D^3\delta^4
+ [I_0+I_1m_-\delta+I_2(m_+\delta)^2]\right\rceil_{11}.
+\]
+Use $A_-=F_{3,-}-1-D^2\lceil v(c_-)\rceil_{10}$
+as a lower bound on $F_3-F_2$, with $v(c_-)$ the model variance
+of the mean-one cap at the left endpoint. Indeed the function
+$w_1\mapsto w_1^3-w_1^2$ is convex on
+$[d,\infty)$, so its model mean increases with $c$. Put
+\[
+ A=\left\lfloor\min_{z'\in\{z_-,z_+\}}
+           \frac{A_--E_+}{b_*(1+z')}\right\rfloor_{11},
+ \qquad \ell_0(t)=(3-1/b_*-A)t+A .
+\]
+Then $\ell\ge\ell_0(t)$ by \eqref{eq:fourline} and $u=(1-t)/(1+z)$.
+Require nonnegative slope and intercept to use the interval.
+Write $e=\ell_0(t_-)$ and accept the interval if $e>3t_+$
+since $\ell=3t-M\le3t$.
+
+Use \eqref{eq:fourfloor} with $F_{5,-}, F_{3,+}, E_+$ and take
+the minimum over $u_-,u_+$, denoting it by $F_{\rm raw}$. The
+quadratic is concave or increasing on the nonnegative axis.
+Put $F=\min(1.5,\max(0,\lfloor F_{\rm raw}\rfloor_{11}))$,
+check $N_0=K_4-(1+\eta)F>0$, and use $\lambda=F/N_0$.
+Accept the interval if $4t_-^2>[4(K_4-4\mu)-F]W_+$ by
+\eqref{eq:trace}.
+
+\paragraph{Eigenvalue test.}
+Take $r_0=\min(D,x_+\operatorname{up}(13/7))$, with
+$\operatorname{up}$ the upper square root from the primary test.
+Indeed $I=U(RXX^\top)\succeq d C$ and the fourth moment bound on
+the whitened base gives $|q|\le x\sqrt{13/7}$ for each eigenvalue
+$q$ of $J$. If $\rho_+<2$, try also the smaller of this $r_0$ and
+$\lceil r_{\rm axis}(z_+,\rho_+)\rceil_{11}$ by Lemma~\ref{lem:axis}.
+For each positive choice put $\tau_0=3+e$, form $B_0,Q_0$ as in
+\eqref{eq:fourshift} and if $2Q_0\ge\tau_0$ set
+\[
+ \gamma=\max\big(0,\min(1,2-\tau_0/Q_0,
+             (1+\eta_3)(2+r_0-u_-Q_0))\big).
+\]
+Accept if \eqref{eq:fourshift} fails. If $\rho_+<2$, using the smaller
+$r_0$, also accept if $u_- a_0 B_0(\tau_0-a_0-B_0)>1$ by
+\eqref{eq:fourcorners}, independently of the restriction on $Q_0$.
+
+\paragraph{Supporting plane test.}
+By \eqref{eq:cond}, $G\ge g(\ell,t)$ with
+\[
+ g(\ell,t)= (2+\lambda)\ell^2-4B_1t\ell+
+           4(1+\eta)B_1t^2-K_4W_+,\qquad B_1=1+(1+\eta)\lambda .
+\]
+This is convex, since its quadratic part is
+$\ell^2+(2t-\ell)^2+4\eta t^2+\lambda(\ell-2(1+\eta)t)^2$.
+Take its tangent plane at
+\[
+ t_c=(t_-+t_+)/2,\qquad
+ \ell_c=\max(\ell_0(t_c),2B_1t_c/(2+\lambda)).
+\]
+The plane has nonnegative coefficient of $\ell$, so evaluating
+it at $(\ell_0(t),t)$ gives an affine lower bound $G_0(t)$.
+Use
+\begin{align*}
+ \gamma&=\max\left(0,\min\left(1,(1+\eta_3)
+ \left[3-\frac{1-t_c}{1+z_+}\big(3+2\ell_0(t_c)+G_0(t_c)/2\big)
+ \right]\right)\right),\\
+ L(t)&=(6-4\gamma)\ell_0(t)+(2-\gamma)G_0(t).
+\end{align*}
+With $\beta$ the slope of $L$, accept if at both endpoints of $t$
+\begin{multline}\label{eq:fourend}
+ (1-t)L(t)-6(1-\gamma)(t+z_+)
+ -(1+z_+)\big[\gamma^2/(1+\eta_3)+K_3 z_+\big]\\
+ >(-\beta)_+(t_+-t_-)^2/4 .
+\end{multline}
+Indeed multiply \eqref{eq:fourtan} by $1+z$ and use $u(1+z)=1-t$.
+Replacing $z$ by $z_+$ in the resulting difference only decreases it.
+The left side of \eqref{eq:fourend} has quadratic coefficient
+$-\beta$, so the right side bounds its possible dip below the
+secant. Thus acceptance contradicts \eqref{eq:fourtan}.
+
+\paragraph{Subdivision.}
+The cap comparison and $f(0)\le4$ put $\rho$ in
+$[d+Dp_*,d+4D]$. Try this whole interval first. If it fails
+and $1.39$ (where the bound $(\rho_--d)/(6D)$ on the radial
+parameter $\delta$ reaches $11/40$) is interior, split there and
+test the upper part as a single interval. On the lower part, start at depth zero and
+bisect each unaccepted interval up to depth 14. Each split requires
+success on both halves. If any required interval fails, or the
+initial interval failed with no interior split at $1.39$, return
+to subdivision in $c,y$.
+
+Start at $[0,1]\times[0,12]$. If neither the primary test nor the
+additional tests accept a rectangle, bisect in $c$
+if $2(c_+-c_-)\ge y_+-y_-$ and in $y$ otherwise. A remaining
+unaccepted rectangle at depth 42 would give no conclusion.
+With the primary test and peak tests just described all
+$41\,878$ terminal rectangles pass, with attained outer depth 26. This proves the strict
+comparison in dimension four.
+
+
+\appendix
+\section{Sharp variance of quadratic forms on symmetric planar convex bodies}\label{app:planar}
+
+This appendix is self-contained and proves Theorems~\ref{th:planar-var} and~\ref{th:planar-mixed},
+together with Lemma~\ref{lem:planar-marginal} and the retained support-deficit estimate
+\eqref{eq:planar-deficit} used in Section~\ref{sec:three}. All notation below is local to
+this appendix. Throughout, $Z$ denotes a uniform point of an origin-symmetric compact convex
+set $K_0\subset\R^2$ with interior, in the normalization $\E[ZZ^\top]=I_2$, and $Q_0=|Z|^2$.
+The uniform law and symmetry assumptions are part of both theorems, and the argument uses no
+high-dimensional variance estimate. Before whitening, the extremizing square corresponds to a
+parallelogram, with the diagonal alignment condition imposed after transforming both the body
+and the quadratic form.
+
+\subsection{From the mixed moment to the variance}
+
+\begin{lemma}\label{lem:planar-marginal}
+For any unit coordinate $X$ of $Z$ and $T_0=\max_{K_0} X$ one has
+$3\le T_0^2\le6$ and
+\[
+ \frac95\le \E X^4\le\frac{12}5-\frac{(6-T_0^2)^2}{15}.
+\]
+If $\E X^4=12/5$ then $K_0$ is a square with a diagonal in the
+$X$ direction.
+\end{lemma}
+\begin{proof}
+The density of $|X|$ on $[0,T_0]$ is nonincreasing and concave by
+symmetry and concavity of section lengths. Its ratio to $T_0-x$ is
+nondecreasing by the chord inequality to the right endpoint.
+It is therefore between the triangular and uniform laws on $[0,T_0]$
+in stochastic order, by single crossings. Their second moments are
+$T_0^2/6$ and $T_0^2/3$, giving the support bounds.
+
+Compare first with the uniform law on $[0,\sqrt3]$. By monotonicity,
+the density difference (actual minus reference) has successive signs
+$+,-,+$, allowing empty parts. The masses and second moments agree,
+so unless there is equality of laws both changes of sign occur.
+For crossing points $a,b$, integrate the density difference against
+$(x^2-a^2)(x^2-b^2)$. This gives the lower bound.
+
+For the upper bound use a nonnegative affine density on $[0,T_0]$
+with second moment one, possible by interpolating the triangular
+and uniform densities. By concavity the signs are now $-,+,-$,
+so the same argument bounds the fourth moment by that of the affine
+density. Integration of $x^4$ against the latter gives
+$4T_0^2/5-T_0^4/15$. Equality at $12/5$ forces $T_0^2=6$ and the
+triangular law. In this case the upper and lower graphs of $K_0$
+over the $X$ coordinate are affine on each side of zero since their
+difference is affine there and one graph is concave while the other is convex.
+The body is a parallelogram with vertices at the two extremes and
+the two ends of the central section. Identity covariance makes
+a parallelogram a square, by writing it as a linear image of
+$[-\sqrt3,\sqrt3]^2$. The extreme vertices lie on the required axis
+by orthogonality of the diagonals.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:planar-var} from Theorem~\ref{th:planar-mixed}]
+Use coordinates $(X,Y)$ in an orthonormal eigenbasis of $N$.
+By changing the sign of $N$ and relabeling we may take the
+eigenvalues $b,a$ to satisfy $b\ge a$ and $b\ge0$.
+Theorem~\ref{th:planar-mixed} gives
+$\Cov(X^2,Q_0)\le4/5$ and by summation $\Var Q_0\le8/5$.
+For $b\ge a\ge0$, write $\delta_X=(6-(\max_{K_0} X)^2)^2/15$ and use
+Lemma~\ref{lem:planar-marginal}. Then
+\begin{align}
+ \Var((b-a)X^2+aQ_0)
+ &\le (b-a)^2(7/5-\delta_X)+\tfrac85 a(b-a)+\tfrac85 a^2\nonumber\\
+ &=\tfrac75(b^2+a^2)-\tfrac65ab-(b-a)^2\delta_X .\label{eq:planar-deficit}
+\end{align}
+For $b\ge0\ge a$, apply the lower fourth moment bound to
+$(X\pm Y)/\sqrt2$ and average to get
+\[
+ \E X^2Y^2\ge \tfrac25+\tfrac16(\delta_X+\delta_Y).
+\]
+Consequently
+\[
+ \Var(bX^2+aY^2)
+ \le \tfrac75(b^2+a^2)-\tfrac65ab
+ -(b^2-ab/3)\delta_X-(a^2-ab/3)\delta_Y .
+\]
+Dropping the deficits gives the asserted bound in both cases.
+For nonzero scalar matrices equality requires a square by
+Theorem~\ref{th:planar-mixed}. For distinct eigenvalues equality forces
+one of the coordinates to have fourth moment $12/5$, so the
+diagonal condition follows by the lemma. Conversely in diagonal
+coordinates on a square the fourth moments are $12/5$ and
+$\E X^2Y^2=2/5$, giving equality.
+\end{proof}
+
+\subsection{The boundary as a mixture}
+
+Fix the direction $u$ in Theorem~\ref{th:planar-mixed}. Choose linear
+coordinates $(x,y)$ with $x$ a positive multiple of $u^\top Z$
+of range $[-1,1]$. Shear $y$ by a multiple of $x$ so the two extreme
+vertical chords have midpoint zero. By symmetry one shear suffices.
+Our body is now
+\[
+   -1\le x\le1,\qquad -g(-x)\le y\le g(x),
+\]
+where $g$ is concave, nonnegative and continuous, including at the
+endpoints by convexity and compactness. Write $\Sigma$ for the covariance
+in these coordinates. Then the desired mixed moment is
+\begin{equation}\label{eq:planar-invariant}
+  \frac{\E[x^2 (x,y)\Sigma^{-1}(x,y)^\top]}{\E x^2}.
+\end{equation}
+Indeed the quadratic factor is the squared norm in the original
+identity covariance position.
+
+For $i\ge0$ and $j\ge1$ integers define
+\[
+ M_{i,j}=\frac1j\int_{-1}^1 x^i g(x)^j\,dx.
+\]
+Whenever $i+j$ is odd this is half the integral of $x^i y^{j-1}$
+over the body by reflection. Set
+\[
+ \begin{array}{c|rrrrrrr}
+      &\mathsf{D}&\mathsf{E}&\mathsf{F}&\mathsf{G}&\mathsf{H}&\mathsf{I}&\mathsf{J}\\ \hline
+ (i,j)&(0,1)&(2,1)&(4,1)&(1,2)&(3,2)&(0,3)&(2,3).
+ \end{array}
+\]
+Thus $\mathsf{D}$ is half the area, and $\Sigma=\mathsf{D}^{-1}\left(\begin{smallmatrix}
+ \mathsf{E}&\mathsf{G}\\\mathsf{G}&\mathsf{I}\end{smallmatrix}\right)$. Direct substitution in
+\eqref{eq:planar-invariant} gives
+\[
+ \frac{\mathsf{D}(\mathsf{F}\mathsf{I}-2\mathsf{G}\mathsf{H}+\mathsf{E}\mathsf{J})}{\mathsf{E}(\mathsf{E}\mathsf{I}-\mathsf{G}^2)} .
+\]
+The denominator is positive. Our task is therefore to prove
+\begin{equation}\label{eq:planar-gap}
+ \mathcal P(g)=14\mathsf{E}(\mathsf{E}\mathsf{I}-\mathsf{G}^2)-5\mathsf{D}(\mathsf{F}\mathsf{I}-2\mathsf{G}\mathsf{H}+\mathsf{E}\mathsf{J})\ge0.
+\end{equation}
+
+For $-1<s<1$ let
+\[
+ G_s(x)=\min\left(\frac{1+x}{1+s},\frac{1-x}{1-s}\right).
+\]
+These tents of height one have integral one. Include
+$G_{-1}(x)=(1-x)/2$, $G_1(x)=(1+x)/2$.
+There is a positive finite measure $\nu$ on $[-1,1]$ such that
+\begin{equation}\label{eq:planar-mixture}
+       g(x)=\int G_s(x)\,d\nu(s)\qquad (-1<x<1).
+\end{equation}
+Indeed a piecewise linear concave graph has this form. Take the
+two endpoint values as the endpoint masses, and at each interior
+knot take the drop in slope multiplied by $(1-s^2)/2$. The resulting
+sum has the given endpoint values and all the same slope drops.
+Approximate $g$ uniformly by piecewise linear interpolants. The total
+masses converge to $\int g$, so a subsequence converges weakly as
+measures on the compact interval. At each interior $x$ the integrand
+is continuous in $s$, proving \eqref{eq:planar-mixture}.
+
+The polynomial $\mathcal P$ has degree five in the graph. Let
+$\mathcal B(g_1,\ldots,g_5)$ be its symmetric multilinear polarization,
+normalized by $\mathcal B(g,\ldots,g)=\mathcal P(g)$.
+In each product of three moments in \eqref{eq:planar-gap}, distribute the
+five inputs over the five occurrences of $g$ in the three integrals
+and average over all $5!$ assignments. Fubini's theorem gives
+\[
+ \mathcal P(g)=\int\mathcal B(G_{s_1},\ldots,G_{s_5})\,
+                  d\nu(s_1)\cdots d\nu(s_5).
+\]
+The integrand is continuous in the five knots even at the endpoints,
+by dominated convergence. Thus it suffices for the sign to prove
+nonnegativity on ordered interior knots.
+
+\subsection{Four nonnegative expansions}\label{sec:planar-check}
+
+Introduce six nonnegative gap variables $d_0,\ldots,d_5$. Put
+\[
+ L_0=\sum_{i=0}^5 d_i,\qquad x_0=-L_0,\qquad x_{i+1}=x_i+2d_i
+ \quad (0\le i\le5).
+\]
+Then $x_6=L_0$. For $k=1,\ldots,5$ use the unnormalized tents
+\[
+ T_k(x)=
+ \begin{cases}
+   (L_0-x_k)(L_0+x),&x\le x_k,\\
+   (L_0+x_k)(L_0-x),&x\ge x_k .
+ \end{cases}
+\]
+For interior knots $T_k(x)=(L_0^2-x_k^2)G_{x_k/L_0}(x/L_0)$.
+Every ordered five-tuple occurs by taking $L_0=1$. Replacing the tents
+by these positive multiples preserves the sign by multilinearity.
+We use the integrals on $[-L_0,L_0]$ in the calculation below.
+
+Here are full integer arithmetic instructions for the expansion.
+For an ordered block $W$ of $j$ different indices define the
+polynomial
+\[
+ \mathsf{U}_i(W)=\frac{360}{j}\int_{-L_0}^{L_0}x^i\prod_{k\in W}T_k(x)\,dx.
+\]
+For triples of exponents and block lengths put
+\[
+ \mathsf{A}(i_1,i_2,i_3\,|\,j_1,j_2,j_3)=
+  \sum_{\pi\in S_5}\mathsf{U}_{i_1}(W_1)\mathsf{U}_{i_2}(W_2)\mathsf{U}_{i_3}(W_3),
+\]
+where the three consecutive blocks of $\pi$ have lengths $j_1,j_2,j_3$.
+Form
+\begin{align*}
+ \mathsf{P}={}&14[\mathsf{A}(2,2,0\,|\,1,1,3)-\mathsf{A}(2,1,1\,|\,1,2,2)]\\
+     &-5[\mathsf{A}(0,4,0\,|\,1,1,3)-2\mathsf{A}(0,1,3\,|\,1,2,2)+\mathsf{A}(0,2,2\,|\,1,1,3)].
+\end{align*}
+At $L_0=1$ this is $120\cdot360^3$ times the desired polarization
+on the unnormalized tents. Every term has degree 17 in the six gaps
+since $\mathsf{U}_i(W)$ has degree $i+2j+1$.
+
+For precision, the following recurrence computes each $\mathsf{U}_i(W)$ with
+integer coefficients. Start it at zero. For each segment
+$[x_r,x_{r+1}]$, $0\le r\le5$, use the $m=i+j$ linear factors on it,
+namely $i$ copies of $x$ and the $j$ tents. At knot endpoints either
+formula for the value of a tent at its own knot agrees. Initialize
+$a_0=1$, regarding other entries as zero. For every factor with
+left and right endpoint values $v,w$, simultaneously replace
+$a_k$ by $v a_k+w a_{k-1}$, increasing the array length by one.
+Add to $\mathsf{U}_i(W)$ the polynomial
+\[
+  2d_r\sum_{k=0}^m\frac{360\, a_k}{j(m+1)\binom mk}.
+\]
+Indeed the array gives the coefficients in the basis
+$t^k(1-t)^{m-k}$ on this interval, and integrating each basis
+element gives $1/((m+1)\binom mk)$. All displayed divisors divide
+360 for the seven moments used here.
+
+Let $S_{ij}$ act on a polynomial by substituting $d_i+d_j$ for
+$d_i$, leaving all other variables unchanged. It parametrizes
+the region where the original $d_i\ge d_j$ by nonnegative variables.
+For a monomial with exponent $k$ at $i$, move $r$ units of this
+exponent to $j$ for each $0\le r\le k$, multiplying the coefficient
+by $\binom kr$ and summing contributions to equal monomials.
+The following table gives the complete sign check, counting only
+nonzero coefficients after collection. Operations act from right
+to left.
+\begin{center}
+\begin{tabular}{lrr}
+Polynomial & Nonzero & Negative\\ \hline
+$\mathsf{P}$ & 13016 & 94\\
+$S_{05}\mathsf{P}$, $S_{50}\mathsf{P}$ & 17454 each & 24 each\\
+$S_{04}S_{05}\mathsf{P}$, $S_{51}S_{50}\mathsf{P}$ & 18383 each & 0\\
+$S_{40}S_{05}\mathsf{P}$, $S_{15}S_{50}\mathsf{P}$ & 18437 each & 0
+\end{tabular}
+\end{center}
+In each last expansion the smallest positive coefficient is
+$106168320000$. As a further arithmetic check, the sums of
+coefficients of the two types in the last two rows, respectively, are
+\[
+ 9501127967024087040000,\qquad 10711318823253835776000.
+\]
+Thus $\mathsf{P}$ is nonnegative everywhere on the nonnegative orthant.
+Indeed first compare $d_0,d_5$. On the first half compare their
+difference $d_0-d_5$ with $d_4$, and on the other half compare
+$d_5-d_0$ with $d_1$. These four closed regions cover the orthant,
+including ties and zero gaps. This proves \eqref{eq:planar-gap}.
+
+\subsection{Rigidity}
+
+The nonnegative polarization has a simple strictness test with four
+inputs equal. For $-1\le s<t<1$,
+\begin{align}
+ 5\mathcal B(G_s,G_s,G_s,G_s,G_t)
+ &=\left.\frac{d}{d\epsilon}\mathcal P(G_s+\epsilon G_t)
+          \right|_{\epsilon=0}\nonumber\\
+ &=\frac{(t-s)^2(1-t)(s^2+6st-6s+12t^2+6t+1)}
+              {108(1-s)^2(1+t)}>0 .\label{eq:planar-strict}
+\end{align}
+For clarity, this identity follows by using
+\[
+ (\mathsf{D},\mathsf{E},\mathsf{F},\mathsf{G},\mathsf{H},\mathsf{I},\mathsf{J})=
+ \left(1,\frac{1+s^2}6,\frac{1+s^2+s^4}{15},\frac{s}6,
+ \frac{s(2s^2+1)}{30},\frac16,\frac{6s^2+1}{90}\right)
+\]
+at $G_s$. For the derivative replace each moment in turn by
+$\int_{-1}^1 x^i G_s^{j-1}G_t\,dx$ and sum by the product rule.
+Explicitly, with $B_{k,l}(a,b)=\int_a^b x^i(1+x)^k(1-x)^l\,dx$,
+the replacement is
+\[
+ \frac{B_{j,0}(-1,s)}{(1+s)^{j-1}(1+t)}
+ +\frac{B_{1,j-1}(s,t)}{(1-s)^{j-1}(1+t)}
+ +\frac{B_{0,j}(t,1)}{(1-s)^{j-1}(1-t)} .
+\]
+Expanding the binomials gives \eqref{eq:planar-strict}, with $s=-1$
+by continuity. For $t\le3/4$ the quadratic factor in the numerator
+is decreasing in $s\le t$ and at least $1+19t^2$. For $t>3/4$
+it is at least its unconstrained minimum $3t^2+24t-8>0$.
+
+If the support of $\nu$ contains an interior point and another
+distinct point, take the interior point as the single perturbing
+knot $t$ and the other point as $s$. If necessary reflect the
+horizontal coordinate first. This preserves \eqref{eq:planar-gap}, since
+both $\mathsf{G}$ and $\mathsf{H}$ change sign together. By continuity the polarization
+is positive in a neighborhood of the resulting tuple of support
+points, so the integrated gap is strictly positive. The choice of
+the single knot matters, since the derivative may vanish for $t=1$.
+
+Equality therefore leaves only a single interior tent or a measure
+supported on the two endpoints. A single tent gives a parallelogram
+with opposite vertices at the graph peaks and at the endpoints of
+the horizontal interval. An affine upper graph from endpoint tents
+gives a parallelogram as well. In the original normalization this
+means a square. Conversely, in side coordinates on
+$[-\sqrt3,\sqrt3]^2$ the components are independent with second
+moment one and fourth moment $9/5$. Sign symmetry kills the off-diagonal
+entry of $\E[ZZ^\top Q_0]$, and both diagonal entries are $14/5$.
+This proves Theorem~\ref{th:planar-mixed} and completes the argument.
+
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{FMS}
+M.~Fradelizi and F.~Mar\'in Sola,
+\emph{Entropy, slicing problem and functional Mahler's conjecture},
+\href{https://arxiv.org/abs/2406.07406}{arXiv:2406.07406} (2024).
+\bibitem{Variance}
+D.~Goel,
+\emph{The sharp slicing conjecture for symmetric convex bodies and
+its entropy form stand or fall together, equality cases included},
+\href{https://doi.org/10.5281/zenodo.25677927}{doi:10.5281/zenodo.25677927} (2026).
+\bibitem{Zonotopes2}
+D.~Goel,
+\emph{Parallelepipeds uniquely maximize the isotropic constant among
+zonotopes with up to two extra generators},
+\href{https://doi.org/10.5281/zenodo.25687099}{doi:10.5281/zenodo.25687099}
+(all versions \href{https://doi.org/10.5281/zenodo.25687098}{25687098}
+and \href{https://mathpreprints.org/JXWRK.BWFMS}{mathpreprints.org/JXWRK.BWFMS}) (2026).
+\bibitem{Kipp}
+C.~Kipp, \emph{Isotropic constants and regular polytopes},
+Adv. Math. \textbf{476} (2025), article 110361,
+\href{https://arxiv.org/abs/2407.01353v2}{arXiv:2407.01353v2}
+\bibitem{Meckes}
+M.~W.~Meckes, \emph{On symmetric versions of Sylvester's problem},
+\href{https://arxiv.org/abs/math/0305411}{arXiv:math/0305411} (2003).
+\end{thebibliography}
+\end{document}
