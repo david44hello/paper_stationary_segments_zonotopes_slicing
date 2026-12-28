@@ -1,0 +1,17 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "Segments.theorem_1_1",
+    "Segments.theorem_1_2",
+    "Segments.theorem_1_3",
+    "Segments.radial_variance",
+    "Segments.theorem_1_4"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
